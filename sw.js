@@ -2,7 +2,7 @@
    앱 껍데기(HTML·아이콘·매니페스트·정책)만 캐시합니다.
    사용자가 입력한 재무 데이터는 localStorage에만 있고, 여기로는 오지 않습니다. */
 
-const CACHE = 'neullim-v3';
+const CACHE = 'neullim-v5';
 const CORE = [
   './',
   './index.html',
