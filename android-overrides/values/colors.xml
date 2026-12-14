@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 늘림. 브랜드 색 (Capacitor 기본 인디고를 덮어쓴다) -->
+    <color name="colorPrimary">#176653</color>
+    <color name="colorPrimaryDark">#176653</color>
+    <color name="colorAccent">#176653</color>
+    <color name="status_bar_color">#176653</color>
+</resources>
