@@ -83,7 +83,7 @@ details.cash-group .row{padding:10px 0;min-height:0}
 @media(max-width:680px){.prog-form{grid-template-columns:1fr 1fr}.cash-line{font-size:13px}}
 </style>
 <style id="v16">
-/* V0.16 — 홈 위계: 이번 달 굴릴 수 있는 돈을 주인공으로. 바탕은 그대로(흰색·헤어라인·브랜드 한 색). */
+/* V0.16 — 홈 위계. 바탕은 그대로(흰색·헤어라인·브랜드 한 색). V0.17에서 주인공을 총 순자산으로 바꿨다. */
 .top h1:focus,.top h1:focus-visible{outline:none!important}
 .head .plain,.head .secondary{padding:8px 12px}
 .home-grid>.hero16,.home-grid>.doui16,.home-grid>.grow16,.home-grid>.due16,.home-grid>.save16,.home-grid>.recent16,.home-grid>.forecast16{grid-column:1/-1}
@@ -117,6 +117,19 @@ details.cash-group .row{padding:10px 0;min-height:0}
 @media(max-width:680px){.tablewrap table{white-space:normal}.controls .switch input{min-width:0;width:18px}}
 @media(max-width:360px){.hero16 .hnum{font-size:34px}.hero16 .hrows.three{grid-template-columns:1fr 1fr 1fr;gap:8px}.hero16 .hrows.three .hval{font-size:14px}}
 </style>
+<style id="v17">
+/* V0.17 — 홈은 총 순자산 하나만 주인공. 설명 문구 없이 값만. */
+.home-grid>.asset17{grid-column:1/-1}
+.asset17 .assetbar{margin:8px 0 16px}
+@media(min-width:821px){
+ .home-grid>.hero16{grid-column:1/8;grid-row:1}
+ .home-grid>.grow16{grid-column:8/13;grid-row:1}
+ .home-grid>.asset17{grid-column:1/8;grid-row:2}
+ .home-grid>.due16{grid-column:8/13;grid-row:2}
+ .home-grid>.recent16{grid-column:1/-1;grid-row:3}
+ .home-grid>.forecast16{grid-column:1/-1;grid-row:4}
+}
+</style>
 </head><body data-view="landing"><div id="landing" class="nl-site">
 <header class="nl-header nl-wrap"><a class="nl-brand" href="#" aria-label="늘림. 홈"><svg viewBox="0 0 292 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 0H31V24H112V41H12Z M0 49H124V66H0Z M12 74H112V105H30V112H114V124H12V93H94V86H12Z"/><path d="M142 0H214V37H160V45H216V60H142V22H196V15H142Z M230 0H249V63H230Z M151 74H249V124H151Z M170 90V108H230V90Z" fill-rule="evenodd"/><rect class="mark-dot" x="271" y="103" width="21" height="21"/></svg></a><nav aria-label="홈페이지 메뉴"><a class="nl-nav-link" href="#product">서비스 소개</a><a class="nl-enter" href="#app">서비스 열기 <span aria-hidden="true">↗</span></a></nav></header>
 <main id="nl-main">
@@ -136,7 +149,11 @@ const demo=()=>({demo:true,assets:[{id:'a1',name:'생활비 계좌',kind:'현금
 const pages={home:['홈','','home'],ledger:['가계부','','ledger'],assets:['자산','','wallet'],agent:['AI 비서','','bot'],opportunities:['기회','','radar'],settings:['설정','','settings']};function go(p,push=true){if(push&&page!==p){try{history.pushState({page:p},'','#app')}catch{}}page=p;render();window.scrollTo(0,0)}function render(){prepareBook();recalcBook();let p=pages[page];$('title').textContent=p[0];$('nav').innerHTML=Object.entries(pages).map(([k,v])=>`<button data-page="${k}" class="${k===page?'active':''}" aria-label="${v[0]}" aria-current="${k===page?'page':'false'}" onclick="go('${k}')">${icon(v[2])}<span>${v[0]}</span></button>`).join('');$('settingsBtn').innerHTML=icon('settings');$('importBtn').innerHTML=icon('upload')+' 가져오기';$('banner').innerHTML=S.demo?`<div class="banner">예시 데이터</div>`:'';$('root').innerHTML=({home,ledger,assets,agent,opportunities,settings}[page])()}
 function scopeControl(){return `<div class="controls"><select aria-label="경제활동 범위" onchange="scope=this.value;render()">${['전체','개인','사업'].map(x=>`<option ${x===scope?'selected':''}>${x}</option>`).join('')}</select>${page!=='assets'?`<input aria-label="조회 월" type="month" value="${esc(filterMonth)}" onchange="filterMonth=this.value||month;render()">`: ''}</div>`}function metric(n,v,cls=''){return `<div class="metric"><div class="muted">${n}</div><div class="number ${cls}">${v}</div></div>`}function card(n,body,action=''){return `<section class="card"><div class="head"><h2>${n}</h2>${action}</div>${body}</section>`}function txrow(t){return `<div class="row">${tile(t.type==='수입'?'trend':'card',t.type==='수입'?'green':'')}<div class="grow"><b>${esc(t.name)}</b><div class="muted">${esc(t.date.slice(5))} · ${esc(t.category)} · ${esc(t.scope)}</div></div><div class="right"><b class="${t.type==='수입'||t.type==='환불'?'positive':''}">${txSign(t)}${won(t.amount)}</b>${needsReview(t)?'<span class="tag warn">확인 필요</span>':''}</div></div>`}function dueRows(){let d=scoped(S.debts).filter(x=>x.due&&x.payment>0&&x.balance>0).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5);return d.length?d.map(x=>`<div class="row">${tile(x.kind==='카드'?'card':'bank','blue')}<div class="grow"><b>${esc(x.name)}</b><div class="muted">${esc(x.due)} · ${days(x.due)<0?'기한 경과':days(x.due)===0?'오늘':'D-'+days(x.due)}</div></div><div class="right"><b>${won(x.payment)}</b><span class="muted">${x.kind==='카드'?'등록 청구액':'등록 상환액'}</span></div></div>`).join(''):'<div class="empty">결제·상환 일정 없음</div>'}
 function insights(){let t=totals(),r=scoped(S.tx).filter(needsReview),items=[];if(r.length)items.push({key:'review',i:'check',n:`확인할 거래 ${r.length}건`,d:'',act:'ledger'});let due=scheduleRows().filter(x=>x.kind!=='일정'&&!x.estimated&&x.remaining>0&&days(x.date)<=7);if(due.length)items.push({key:'due',i:'calendar',n:'결제·상환 예정',d:`예정 금액 ${won(sum(due,'remaining'))} · 잔액 확인 필요`,act:'calendar'});let loans=scoped(S.debts).filter(x=>x.kind==='대출'&&x.rate>0&&x.balance>0);if(loans.length){let x=loans.sort((a,b)=>b.rate-a.rate)[0];items.push({key:'loan',i:'bank',n:'대출 이자 비교',d:`${esc(x.name)} · 금리 1%p 인하 가정 시 연 ${won(x.balance*.01)} 이자 차이`,act:'opportunities'})}let subs=t.t.filter(x=>x.category==='구독'&&x.type==='지출');if(subs.length)items.push({key:'subs',i:'radar',n:'구독료',d:`조회 기간 구독료 ${won(sum(subs,'amount'))}`,act:'opportunities'});if(!items.length)items.push({key:'setup',i:'upload',n:'등록된 자료 없음',d:'',act:'import'});return items}function insightRows(items){return items.map(x=>`<div class="row">${tile(x.i,'blue')}<div class="grow"><b>${x.n}</b>${x.d?`<div class="muted">${x.d}</div>`:''}</div><button aria-label="자세히 보기" onclick="${x.act==='import'?'openImport()':x.act==='calendar'?'openCalendar()':`go('${x.act}')`}">${icon('arrow')}</button></div>`).join('')}
-function home(){let t=totals(),total=t.a||1,invest=sum(scoped(S.assets).filter(x=>x.kind==='투자'),'value'),cash=sum(scoped(S.assets).filter(x=>x.kind==='현금·예금'),'value'),homeCard=(cls,n,body,action='')=>card(n,body,action).replace('class="card"','class="card '+cls+'"');return scopeControl()+`<div class="grid home-grid"><section class="card hero"><div class="head"><h2>순자산</h2><span class="muted">현재 기준</span></div><div class="amount">${won(t.a-t.d)}</div><div class="assetbar"><i style="width:${cash/total*100}%"></i><i style="width:${invest/total*100}%"></i><i style="width:${Math.max(0,t.a-cash-invest)/total*100}%"></i></div><div class="legend"><span>현금·예금 ${won(cash)}</span><span>투자 ${won(invest)}</span>${t.a-cash-invest>0?`<span>기타 ${won(t.a-cash-invest)}</span>`:''}</div><div class="split">${metric('총자산',won(t.a))}${metric('총부채',won(t.d))}</div></section>${homeCard('due','결제·상환 일정',dueRows(),'<button onclick="openCalendar()">전체 보기</button>')}${homeCard('flow','월간 수입·지출',`<div class="split">${metric('수입',won(t.inc))}${metric('순지출',won(t.out))}</div><div class="row"><div class="grow">수입·지출 차액 <div class="muted">이체·원금 제외</div></div><b class="right ${t.inc-t.out>=0?'positive':'negative'}">${won(t.inc-t.out)}</b></div>`,'<button onclick="go(\'ledger\')">가계부 보기</button>')}${homeCard('insight','재무 점검',insightRows(insights()),'<button onclick="go(\'agent\')">비서 열기</button>')}<section class="card forecast"><details><summary class="head" style="margin:0;cursor:pointer;list-style:none"><h2>순자산 전망</h2><span class="muted">그래프 보기 ▾</span></summary><div style="margin-top:14px"><div style="text-align:right;margin-bottom:8px"><button class="plain small" onclick="openForecast()">조건 설정</button></div>${forecastBody()}</div></details></section>${homeCard('recent','최근 거래',t.t.length?t.t.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(txrow).join(''):'<div class="empty">거래내역 없음</div>','<button onclick="go(\'ledger\')">전체 보기</button>')}</div>`}
+function home(){
+  const t=totals();
+  if(!S.assets.length&&!S.debts.length&&!S.tx.length)return scopeControl()+`<div class="grid home-grid"><section class="card hero16"><div class="hlabel">총 순자산</div><div class="hnum">-</div><div class="hsub">자산과 부채를 등록하면 순자산을 계산합니다.</div><div class="actions" style="justify-content:flex-start"><button class="btn" onclick="openImport()">자료 가져오기</button></div></section></div>`;
+  return scopeControl()+`<div class="grid home-grid">${hero16()}${assetHome()}${grow16()}${due16()}${recent16(t)}${forecast16()}</div>`;
+}
 function ledger(){let t=totals(),rows=t.t.filter(x=>(!reviewOnly||needsReview(x))&&(!search||[x.name,x.category,x.account].join(' ').toLowerCase().includes(search.toLowerCase()))).sort((a,b)=>b.date.localeCompare(a.date)),cats={};t.t.filter(x=>['지출','환불'].includes(x.type)).forEach(x=>cats[x.category]=(cats[x.category]||0)+(x.type==='환불'?-1:1)*x.amount);let interest=t.t.filter(x=>x.type==='대출상환'&&x.principal!=null).reduce((a,x)=>a+x.amount-x.principal,0);if(interest)cats['이자']=(cats['이자']||0)+interest;return scopeControl()+`<div class="grid"><div class="stack">${card('거래내역',`<div class="controls"><input aria-label="거래 검색" placeholder="거래처 검색" value="${esc(search)}" onchange="search=this.value;render()"><label class="switch" style="margin:0"><input type="checkbox" ${reviewOnly?'checked':''} onchange="reviewOnly=this.checked;render()">확인 필요만</label></div><div class="tablewrap"><table><thead><tr><th>날짜 / 거래처</th><th>분류</th><th>금액</th><th>상태</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.name)}</b><div class="muted">${esc(x.date)} · ${esc(x.scope)}${x.time?' · '+esc(x.time):''}${linkSummary(x)}</div></td><td>${esc(x.category)}</td><td class="${x.type==='수입'||x.type==='환불'?'positive':''}">${txSign(x)}${won(x.amount)}</td><td><button class="${needsReview(x)?'secondary':'plain'} small" onclick="editTx('${x.id}')">${needsReview(x)?'확인':'수정'}</button></td></tr>`).join('')}</tbody></table>${rows.length?'':'<div class="empty">거래내역 없음</div>'}</div>`,'<button class="plain small add-action" onclick="editTx()">+ 거래 추가</button>')}</div><div class="stack">${card('월간 요약',`<div class="split">${metric('수입',won(t.inc),'positive')}${metric('순지출',won(t.out))}</div><div class="row"><span class="grow">수입·지출 차액</span><b>${won(t.inc-t.out)}</b></div>`)}${(()=>{let ent=Object.entries(cats).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...Object.values(cats));let bar=([k,v])=>`<div style="margin:10px 0"><div class="head" style="margin:0;min-height:28px"><b>${esc(k)}</b><span>${won(v)}</span></div><div class="progress"><i style="width:${Math.max(0,v)/mx*100}%"></i></div></div>`;let top=ent.slice(0,4).map(bar).join(''),rest=ent.slice(4);return card('소비 분류',ent.length?top+(rest.length?`<details class="cash-group"><summary class="muted" style="padding:8px 0">나머지 ${rest.length}개 분류 보기 ▾</summary>${rest.map(bar).join('')}</details>`:''):'<div class="empty">지출내역 없음</div>')})()}</div></div>`}
 function assets(){let t=totals(),allA=scoped(S.assets),allD=scoped(S.debts),inv=allA.filter(x=>x.kind==='투자'),known=inv.filter(x=>x.cost!=null),cost=sum(known,'cost'),value=sum(known,'value');let aKinds=['현금·예금','투자','부동산','자동차','기타'].filter(k=>allA.some(x=>x.kind===k));let assetGroups=aKinds.map(k=>{let items=allA.filter(x=>x.kind===k),tot=sum(items,'value');return `<details class="cash-group"><summary class="row" style="list-style:none;border-bottom:0">${tile(k==='투자'?'trend':'bank','blue')}<span class="grow"><b>${esc(k)} (${items.length})</b><span class="muted">눌러서 세부 계좌 보기</span></span><b class="right">${won(tot)}</b></summary>${items.map(x=>`<div class="row" style="padding-left:12px"><div class="grow"><b>${esc(x.name)}</b><div class="muted">${esc(x.scope)} · ${esc(x.date||'기준일 미상')}</div></div><div class="right"><b>${won(x.value)}</b><button class="plain small" onclick="editAsset('${x.id}')">수정</button></div></div>`).join('')}</details>`}).join('')||'<div class="empty">등록된 자산 없음</div>';let dKinds=['카드','대출','기타'].filter(k=>allD.some(x=>x.kind===k));let debtGroups=dKinds.map(k=>{let items=allD.filter(x=>x.kind===k),tot=sum(items,'balance');return `<details class="cash-group"><summary class="row" style="list-style:none;border-bottom:0">${tile(k==='카드'?'card':'bank')}<span class="grow"><b>${esc(k)} (${items.length})</b><span class="muted">눌러서 세부 내역 보기</span></span><b class="right">${won(tot)}</b></summary>${items.map(x=>`<div class="row" style="padding-left:12px"><div class="grow"><b>${esc(x.name)}</b><div class="muted">${x.kind==='대출'?(x.rate==null?'금리 미확인':pct(x.rate))+' · ':''}${esc(x.scope)}</div></div><div class="right"><b>${won(x.balance)}</b><button class="plain small" onclick="editDebt('${x.id}')">수정</button></div></div>`).join('')}</details>`}).join('')||'<div class="empty">등록된 부채 없음</div>';return scopeControl()+`<div class="grid"><div class="stack">${card('보유 자산',`<div class="amount">${won(t.a)}</div>${assetGroups}`,'<button class="plain small add-action" onclick="editAsset()">+ 자산 추가</button>')}<section class="card"><details><summary class="head" style="margin:0;cursor:pointer;list-style:none"><h2>자산 변동 이력</h2><span class="muted">그래프 보기 ▾</span></summary><div style="margin-top:12px">${historyBody()}</div></details></section></div><div class="stack">${card('부채 및 카드',`<div class="amount">${won(t.d)}</div>${debtGroups}`,'<button class="plain small add-action" onclick="editDebt()">+ 부채 추가</button>')}${card('결제 및 상환 일정',dueRows())}<section class="card"><details><summary class="head" style="margin:0;cursor:pointer;list-style:none"><h2>대환대출 계산기</h2><span class="muted">열기 ▾</span></summary><div style="margin-top:12px"><label for="loanSelect">대출 선택</label><select id="loanSelect" onchange="calcLoan()"><option value="">대출 선택</option>${allD.filter(x=>x.kind==='대출').map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><div class="split"><div><label for="newRate">비교 금리 (%)</label><input id="newRate" type="number" min="0" max="100" step=".1" value="4" oninput="calcLoan()"></div><div><label for="fee">전환 비용 (원)</label><input id="fee" type="number" min="0" value="0" oninput="calcLoan()"></div></div><div id="loanResult" class="notice">대출 선택 후 계산</div></div></details></section></div></div>`}
 function calcLoan(){let x=S.debts.find(x=>x.id===$('loanSelect').value);if(!x)return $('loanResult').textContent='대출 선택 후 계산';if(x.rate==null)return $('loanResult').textContent='기존 금리 자료가 필요합니다.';let r=num($('newRate').value),f=num($('fee').value);if(!Number.isFinite(r)||r<0||r>100||!Number.isFinite(f)||f<0)return $('loanResult').textContent='유효한 금리와 비용을 입력하세요.';let s=x.balance*(x.rate-r)/100;$('loanResult').innerHTML=`연간 이자 차이 <b>${won(s)}</b><br>첫해 비용 차감 효과 <b>${won(s-f)}</b><br>비용 회수기간 ${s>0?(f/s*12).toFixed(1)+'개월':'절감 없음'}`}
@@ -288,8 +305,6 @@ validateBackup=function(z){let r=baseValidate(z);r.events=Array.isArray(z.events
 
 function attachCardTxFields(form,selected,type){let holder=document.createElement('div');holder.id='cardTxFields';$('linkFields').append(holder);function refresh(){let oldFields=holder.querySelectorAll('[name]');for(let el of oldFields)selected[el.name]=el.value;let from=accountBy(form.elements.fromId?.value),to=accountBy(form.elements.toId?.value);if(type==='지출'&&isCard(from?.x)){holder.innerHTML=field('할부 개월 (1 = 일시불)','installments',selected.installments||1,'number','min="1" max="36" step="1"')+`<div id="firstDueWrap" ${Number(selected.installments||1)>1?'':'hidden'}>${field('첫 결제일 (선택)','firstDue',selected.firstDue||'','date')}</div>`;form.elements.installments.oninput=()=>{$('firstDueWrap').hidden=Number(form.elements.installments.value)<=1};}else if(['카드대금납부','대출상환','대출원금상환'].includes(type)&&to){let bills=isCard(to.x)?cardBills(to.x):validDate(to.x.due||'')?[{due:to.x.due,amount:to.x.payment}]:[];holder.innerHTML=`<label>연결할 청구·상환일<select name="scheduleDue"><option value="">지정 안 함</option>${bills.map(b=>`<option value="${b.due}" ${b.due===selected.scheduleDue?'selected':''}>${b.due} · ${won(b.amount)}</option>`).join('')}</select></label>`}else holder.innerHTML='';}form.elements.fromId?.addEventListener('change',refresh);form.elements.toId?.addEventListener('change',refresh);refresh()}
 
-render();
-
 
 /* V0.15 — 가용자금(월급날까지 쓸 수 있는 돈) · 절약(반복 결제) · 지원사업(예시 카탈로그)
    모든 계산은 브라우저 안에서 저장된 장부 데이터만 사용합니다. 외부 전송 없음. */
@@ -335,10 +350,34 @@ function eventDatesIn(e,from,to){
   return [...new Set(out)];
 }
 /* 가용자금: 현금 잔액 + 들어올 돈 − 나갈 돈(확정·예상). 카드 잔액·청구서·납부액·반복결제는 겹치지 않게 한 번만 반영. */
+const LOCKED_CASH=/(IRP|퇴직연금|연금|청약|청년도약|적금|예적금|포인트)/;
+const FREE_CASH=/(입출금|보통예금|파킹|통장|외화|현금)/;
+/* 현금·예금 계좌 하나를 '바로 쓸 수 있는 돈'과 '묶인 돈'으로 나눕니다.
+   IRP·연금·청약·청년도약·적금·포인트는 가용자금에서 빼되 자산 합계에는 그대로 들어갑니다.
+   이름에 구성이 적혀 있으면(예: '신한은행 (IRP 1,890만·입출금 4.7만)') 항목별로 나눕니다. */
+function cashSplit(a){
+  const v=Number(a.value)||0,name=String(a.name||'');
+  if(!LOCKED_CASH.test(name))return {free:v,locked:0};
+  const parts=[...name.matchAll(/([^·()]+?)\s*([\d.,]+)\s*만/g)];
+  if(!parts.length)return {free:0,locked:v};
+  let free=0,locked=0,used=0;
+  for(const m of parts){
+    const amt=Math.round(parseFloat(String(m[2]).replace(/,/g,''))*10000);
+    if(!(amt>0)||used+amt>v)continue;
+    used+=amt;
+    if(FREE_CASH.test(m[1]))free+=amt;else locked+=amt;
+  }
+  if(!used)return {free:0,locked:v};
+  return {free,locked:locked+Math.max(0,v-used)};
+}
 function planCalc(){
   const info=paydayInfo();
-  const cash=sum(scoped(S.assets).filter(a=>a.kind==='현금·예금'),'value');
-  const res={info,cash,out:[],inflow:[],excluded:[],ready:!!info.next,inC:0,outC:0,outE:0,available:0,daily:null};
+  const cashAccounts=scoped(S.assets).filter(a=>a.kind==='현금·예금');
+  const cashAll=sum(cashAccounts,'value');
+  const lockedItems=cashAccounts.map(a=>({a,...cashSplit(a)})).filter(x=>x.locked>0);
+  const locked=lockedItems.reduce((s,x)=>s+x.locked,0);
+  const cash=cashAll-locked;
+  const res={info,cash,cashAll,locked,lockedItems,out:[],inflow:[],excluded:[],ready:!!info.next,inC:0,outC:0,outE:0,available:0,daily:null};
   if(!info.next)return res;
   const end=info.next;
   for(const x of scoped(S.debts)){
@@ -587,7 +626,7 @@ function cashView(){
   const w=x=>Math.min(100,Math.max(0,x/denom*100));
   const hero=`<section class="card hero"><div class="head"><h2>가용자금</h2><span class="muted">${esc(i.next)} 월급날까지 ${i.days}일</span></div>
    <div class="amount ${c.available<0?'negative':''}">${won(c.available)}</div>
-   <p class="muted">현금·예금 ${won(c.cash)} + 들어올 돈 ${won(c.inC)} − 나갈 돈 ${won(outAll)}</p>
+   <p class="muted">자유 현금 ${won(c.cash)} + 들어올 돈 ${won(c.inC)} − 나갈 돈 ${won(outAll)}</p>
    <div class="assetbar"><i style="width:${w(Math.max(0,c.available))}%"></i><i style="width:${w(c.outC)}%"></i><i style="width:${w(c.outE)}%"></i></div>
    <div class="legend"><span>쓸 수 있는 돈 ${won(Math.max(0,c.available))}</span><span>확정 지출 ${won(c.outC)}</span><span>예상 지출 ${won(c.outE)}</span></div>
    <div class="split">${metric('하루 평균 사용 가능',c.daily==null?'—':won(c.daily))}${metric('나갈 돈 합계',won(outAll))}</div>
@@ -595,12 +634,15 @@ function cashView(){
   </section>`;
   const breakdown=`<section class="card"><div class="head"><h2>계산 근거</h2><button class="plain small" onclick="editPayday()">조건 수정</button></div>
    <div class="cash-formula">
-     <div class="cash-line"><span>현금·예금 잔액</span><b>${won(c.cash)}</b></div>
+     <div class="cash-line"><span>현금·예금 잔액</span><b>${won(c.cashAll)}</b></div>
+     <div class="cash-line"><span>− 묶인 예금·연금</span><b>${won(c.locked)}</b></div>
+     <div class="cash-line"><span>자유 현금</span><b>${won(c.cash)}</b></div>
      <div class="cash-line"><span>+ 들어올 돈 (확정)</span><b>${won(c.inC)}</b></div>
      <div class="cash-line"><span>− 나갈 돈 (확정)</span><b>${won(c.outC)}</b></div>
      <div class="cash-line"><span>− 나갈 돈 (예상)</span><b>${won(c.outE)}</b></div>
      <div class="cash-line total"><span>가용자금</span><b>${won(c.available)}</b></div>
    </div>
+   ${c.lockedItems.length?`<details class="cash-group"><summary class="muted">묶인 자금 계좌 ${c.lockedItems.length}개 보기 ▾</summary>${c.lockedItems.map(x=>`<div class="row"><div class="grow"><b>${esc(x.a.name)}</b><div class="muted">묶인 ${won(x.locked)}${x.free?' · 바로 쓸 수 있는 '+won(x.free):''}</div></div><div class="right"><b>${won(x.a.value)}</b></div></div>`).join('')}</details>`:''}
    ${planGroup('나갈 돈 · 확정 '+won(c.outC),c.out.filter(r=>r.conf==='확정'),'등록된 카드 청구서(납부액 제외), 대출 상환 일정, 직접 등록한 일정',true)}
    ${planGroup('나갈 돈 · 예상 '+won(c.outE),c.out.filter(r=>r.conf==='예상'),'카드 이용내역으로 계산한 추정 청구액',true)}
    ${planGroup('들어올 돈 · 확정 '+won(c.inC),c.inflow,'직접 등록한 수입 일정')}
@@ -705,19 +747,6 @@ function planPage(){
   const t=PLAN_TABS.some(x=>x[0]===planTab)?planTab:'cash';
   return planScopeControl()+planTabs()+(t==='save'?saveView():t==='aid'?aidView():cashView());
 }
-function cashHomeCard(){
-  const c=planCalc();
-  if(!c.ready)return `<section class="card cashhome"><div class="head"><h2>가용자금</h2><span class="muted">월급날 미설정</span></div><p class="muted">다음 월급날을 설정하면 지금 쓸 수 있는 금액을 계산합니다.</p><div class="actions"><button class="btn" onclick="editPayday()">월급날 설정</button></div></section>`;
-  return `<section class="card cashhome"><div class="head"><h2>가용자금</h2><span class="muted">${esc(c.info.next)} 월급날까지 ${c.info.days}일</span></div>
-   <div class="cashhome-row">
-     <div class="cashhome-main">
-       <div class="amount sm ${c.available<0?'negative':''}">${won(c.available)}</div>
-       <p class="muted">현금·예금 ${won(c.cash)} − 나갈 돈 ${won(c.outC+c.outE)}${c.inC?' + 들어올 돈 '+won(c.inC):''}</p>
-     </div>
-     <div class="split">${metric('확정 지출',won(c.outC))}${metric('예상 지출',won(c.outE))}</div>
-     <div class="actions"><button class="plain" onclick="go('plan')">계산 근거 보기</button></div>
-   </div></section>`;
-}
 /* 예시 데이터의 구독 결제를 카드 결제로 연결합니다(확인 필요 목록 정리용, 금액 변화 없음). */
 (function linkDemoSubs(){
   if(!S||!S.demo||!Array.isArray(S.tx))return;
@@ -737,13 +766,6 @@ function cashHomeCard(){
   for(const k of Object.keys(pages))delete pages[k];
   Object.assign(pages,tmp);
 })();
-const baseHome15=home;
-home=function(){
-  const h=baseHome15();
-  const key='<div class="grid home-grid">';
-  const i=h.indexOf(key);
-  return i<0?h:h.slice(0,i+key.length)+cashHomeCard()+h.slice(i+key.length);
-};
 const baseValidate15=validateBackup;
 validateBackup=function(z){
   const r=baseValidate15(z);
@@ -831,7 +853,7 @@ render=function(){
   };
 })();
 
-/* V0.16: 홈 위계 — '이번 달 굴릴 수 있는 돈'을 주인공으로.
+/* V0.16: 홈 카드 뼈대 — V0.17에서 홈은 총 순자산이 주인공.
    톤은 0.11 가이드 그대로: 흰 바탕, 얇은 헤어라인, 브랜드 한 색. 새 기능은 만들지 않고
    이미 있는 계산(planCalc·totals·recurringItems)과 prompt: 액션만으로 구성한다. */
 const FIXED_CATS=['구독','보험','통신','월세','주거','관리비','대출이자','이자'];
@@ -850,96 +872,50 @@ function monthDay16(d){return d?`${Number(d.slice(5,7))}/${Number(d.slice(8,10))
 function card16(cls,n,body,action=''){return card(n,body,action).replace('class="card"','class="card '+cls+'"')}
 
 function hero16(){
-  const t=totals(),c=planCalc(),pay=planState().pay||{};
-  const salary=Number(pay.salary)||0;
-  const sameMonth=!c.info.next||c.info.next.slice(0,7)===filterMonth;
-  const label=(sameMonth?'이번 달':'이번 월급날까지')+' 굴릴 수 있는 돈';
-  const inc=t.inc,fx=fixedSpend16(),room=inc-fx;
-  if(!c.ready){
-    return `<section class="card hero16"><div class="hlabel">${label}</div>
-      <div class="hnum">-</div>
-      <div class="hsub">다음 월급날을 정하면 지금 굴릴 수 있는 돈을 계산해요.</div>
-      <div class="actions" style="justify-content:flex-start"><button class="btn" onclick="editPayday()">월급날 설정</button></div></section>`;
-  }
-  const dueLine=c.inC?`현금·예금 ${won(c.cash)} + 들어올 돈 ${won(c.inC)} − 나갈 돈 ${won(c.outC+c.outE)}`:`현금·예금 ${won(c.cash)} − 나갈 돈 ${won(c.outC+c.outE)}`;
+  const t=totals(),c=planCalc();
+  const due=sum(scheduleRows().filter(r=>r.dir==='out'&&r.remaining>0&&r.date.startsWith(month)),'remaining');
+  const pay=c.info.next?(c.info.days===0?'월급날 오늘':`월급날 ${monthDay16(c.info.next)} · ${c.info.days>0?'D-'+c.info.days:'D+'+Math.abs(c.info.days)}`):'월급날 미설정';
   return `<section class="card hero16">
-    <div class="hlabel">${label}</div>
-    <div class="hnum ${c.available<0?'negative':''}">${won(c.available)}</div>
-    <div class="hsub">${dueLine}</div>
-    <div class="hrows">
-      <div><div class="hlab">총 순자산</div><div class="hval">${won(t.a-t.d)}</div></div>
-      <div><div class="hlab">월급날</div><div class="hval">${c.info.days>0?'D-'+c.info.days:c.info.days===0?'오늘':'D+'+Math.abs(c.info.days)} <span class="hlab">${monthDay16(c.info.next)}</span></div></div>
-    </div>
+    <div class="hlabel">총 순자산</div>
+    <div class="hnum ${t.a-t.d<0?'negative':''}">${won(t.a-t.d)}</div>
+    <div class="hsub">자산 ${won(t.a)} · 부채 ${won(t.d)}</div>
     <div class="hrows three">
-      <div><div class="hlab">이번 달 수입</div><div class="hval">${won(inc)}</div></div>
-      <div><div class="hlab">고정지출</div><div class="hval">${won(fx)}</div></div>
-      <div><div class="hlab">여력</div><div class="hval ${room<0?'negative':''}">${won(room)}</div></div>
+      <div><div class="hlab">자유 현금</div><div class="hval">${won(c.cash)}</div></div>
+      <div><div class="hlab">묶인 예금·연금</div><div class="hval">${won(c.locked)}</div></div>
+      <div><div class="hlab">이번 달 나갈 돈</div><div class="hval">${won(due)}</div></div>
     </div>
-    ${inc===0&&salary>0?`<div class="hnote">이번 달 수입 기록은 아직 없어요. 급여 ${won(salary)}은 ${monthDay16(c.info.next)}에 들어옵니다.</div>`:''}
-    <div class="actions" style="justify-content:flex-start;margin-top:16px"><button class="plain small" onclick="go('plan')">계산 근거</button></div>
+    <div class="hnote">${pay}</div>
   </section>`;
 }
 
-function doui16(){
-  const c=planCalc();
-  let line,promptText;
-  if(!c.ready){
-    line='월급날을 정하면 이번 달 굴릴 수 있는 돈부터 계산해 드려요.';
-    promptText='월급날이랑 예상 급여 알려줄게. 이번 달 굴릴 수 있는 돈 계산해 줘.';
-  }else if(c.daily!=null&&c.daily>0){
-    line=`월급날까지 ${c.info.days}일, 하루 ${won(c.daily)}만 쓰면 ${won(c.available)}을 그대로 굴릴 수 있어요.`;
-    promptText=`이번 달 굴릴 수 있는 돈이 ${won(c.available)}이야. 월급날까지 하루 ${won(c.daily)}씩 쓰는 계획으로 잡아 줘.`;
-  }else{
-    line=`이번 달 굴릴 수 있는 돈은 ${won(c.available)}이에요. 어디에 둘지 같이 정해요.`;
-    promptText=`이번 달 굴릴 수 있는 돈 ${won(c.available)}을 어디에 둘지 정해 줘.`;
-  }
-  return `<a class="card doui16" href="prompt:${encodeURIComponent(promptText)}">
-    <div class="doui-body"><div class="doui-who">두이</div><p>${esc(line)}</p></div>${icon('arrow')}
-  </a>`;
+function assetHome(){
+  const t=totals(),a=scoped(S.assets),total=t.a||1;
+  const kinds=['현금·예금','투자','부동산','자동차','기타'].map(k=>({k,v:sum(a.filter(x=>x.kind===k),'value')})).filter(x=>x.v>0);
+  const cash=sum(a.filter(x=>x.kind==='현금·예금'),'value'),invest=sum(a.filter(x=>x.kind==='투자'),'value'),rest=Math.max(0,t.a-cash-invest);
+  return `<section class="card asset17"><div class="head"><h2>자산 구성</h2><button onclick="go('assets')">전체 보기</button></div>
+    <div class="assetbar"><i style="width:${cash/total*100}%"></i><i style="width:${invest/total*100}%"></i><i style="width:${rest/total*100}%"></i></div>
+    ${kinds.map(x=>`<div class="row"><div class="grow"><b>${esc(x.k)}</b></div><b class="right">${won(x.v)}</b></div>`).join('')||'<div class="empty">등록된 자산 없음</div>'}
+    <div class="row"><div class="grow"><b>부채</b></div><b class="right">${won(t.d)}</b></div>
+  </section>`;
 }
 
 function grow16(){
-  const t=totals(),c=planCalc(),total=t.a||1;
-  const cash=sum(scoped(S.assets).filter(a=>a.kind==='현금·예금'),'value');
+  const t=totals(),c=planCalc();
   const invest=sum(scoped(S.assets).filter(a=>a.kind==='투자'),'value');
   const loan=scoped(S.debts).filter(x=>x.kind==='대출'&&Number(x.rate)>0&&Number(x.balance)>0).sort((a,b)=>b.rate-a.rate)[0];
   const jq=nameWon16(/청약\s*([\d.]+)\s*만/);
   const rows=[];
-  if(cash>0)rows.push({i:'bank',t:'파킹·예적금',
-    d:c.daily!=null?`월급날까지 ${c.info.days}일 · 하루 ${won(c.daily)}씩 남기고`:'바로 옮길 수 있는 현금',
-    v:won(cash),
-    p:`현금·예금이 ${won(cash)}이야. 월급날까지 쓸 돈만 남기고 파킹통장에 넣을 금액 계산해 줘.`});
-  if(invest>0)rows.push({i:'trend',t:'투자',
-    d:`총자산의 ${Math.round(invest/total*100)}% · 현금 ${won(cash)}은 아직 대기`,
-    v:won(invest),
-    p:`투자 ${won(invest)}, 현금 ${won(cash)}이야. 지금 비중에서 더 굴릴 여지가 있는지 봐 줘.`});
-  if(loan)rows.push({i:'bank',t:`대출 ${loan.rate}%`,
-    d:`${esc(loan.name)} · 연 이자 ${won(Math.round(loan.balance*loan.rate/100))}`,
-    v:won(loan.balance),
-    p:`${esc(loan.name)} 잔액 ${won(loan.balance)}, 금리 ${loan.rate}%야. 굴려서 이 금리보다 더 남는지 비교해 줘.`});
-  rows.push({i:'radar',t:'공모주·청약',
-    d:jq>0?`청약 자금 ${won(jq)} 보유`:'청약·공모주 여력 확인',
-    v:jq>0?won(jq):'',
-    p:jq>0?`청약 ${won(jq)} 있어. 지금 넣을 만한 공모주 일정 확인해 줘.`:'공모주 청약 넣을 만한 게 있는지 확인해 줘.'});
-  return `<section class="card grow16"><div class="head"><h2>굴리기</h2><span class="muted">누르면 두이에게 물어봐요</span></div>
-    ${rows.map(r=>`<a class="linkrow" href="prompt:${encodeURIComponent(r.p)}">${tile(r.i,'blue')}<div class="grow"><b>${esc(r.t)}</b><div class="muted">${r.d}</div></div>${r.v?`<div class="right">${r.v}</div>`:icon('arrow')}</a>`).join('')}
+  rows.push({i:'bank',t:'파킹·예적금',v:c.cash,p:`자유 현금 ${won(c.cash)}이야. 월급날까지 쓸 돈만 남기고 파킹통장에 넣을 금액 계산해 줘.`});
+  if(invest>0)rows.push({i:'trend',t:'투자',v:invest,p:`투자 ${won(invest)}이야. 지금 비중에서 더 굴릴 여지가 있는지 봐 줘.`});
+  if(loan)rows.push({i:'bank',t:`대출 ${loan.rate}%`,v:loan.balance,p:`${esc(loan.name)} 잔액 ${won(loan.balance)}, 금리 ${loan.rate}%야. 굴려서 이 금리보다 더 남는지 비교해 줘.`});
+  if(jq>0)rows.push({i:'radar',t:'공모주·청약',v:jq,p:`청약 ${won(jq)} 있어. 지금 넣을 만한 공모주 일정 확인해 줘.`});
+  return `<section class="card grow16"><div class="head"><h2>굴리기</h2></div>
+    ${rows.map(r=>`<a class="linkrow" href="prompt:${encodeURIComponent(r.p)}">${tile(r.i,'blue')}<div class="grow"><b>${esc(r.t)}</b></div><div class="right">${won(r.v)}</div></a>`).join('')}
   </section>`;
 }
 
 function due16(){
   return card16('due16','결제·상환 일정',dueRows(),'<button onclick="openCalendar()">전체 보기</button>');
-}
-
-function save16(){
-  const rec=recurringItems();
-  if(!rec.length)return '';
-  const monthly=rec.reduce((v,r)=>v+(r.status==='cancel'?0:r.monthly),0);
-  return `<section class="card save16"><details>
-    <summary><span>절약 참고</span><span class="muted">반복 결제 ${rec.length}건 · 월 ${won(monthly)}</span></summary>
-    <div style="margin-top:6px">${rec.slice(0,4).map(r=>`<div class="row"><div class="grow"><b>${esc(r.name)}</b><div class="muted">${r.n}회 · ${r.period==='monthly'?'매월':r.period==='yearly'?'매년':'매주'}${r.stale?' · 최근 결제 없음':''}${r.status==='cancel'?' · 해지 표시':''}</div></div><div class="right muted">${won(r.monthly)}</div></div>`).join('')}
-      <div class="actions" style="justify-content:flex-start"><button class="plain small" onclick="planTab='save';go('plan')">유지·해지 정리</button></div>
-    </div>
-  </details></section>`;
 }
 
 function recent16(t){
@@ -949,12 +925,6 @@ function recent16(t){
 function forecast16(){
   return `<section class="card forecast forecast16"><details><summary class="head" style="margin:0;cursor:pointer;list-style:none"><h2>순자산 전망</h2><span class="muted">그래프 보기 ▾</span></summary><div style="margin-top:14px"><div style="text-align:right;margin-bottom:8px"><button class="plain small" onclick="openForecast()">조건 설정</button></div>${forecastBody()}</div></details></section>`;
 }
-
-home=function(){
-  const t=totals();
-  if(!S.assets.length&&!S.debts.length&&!S.tx.length)return scopeControl()+`<div class="grid home-grid"><section class="card hero16"><div class="hlabel">이번 달 굴릴 수 있는 돈</div><div class="hnum">-</div><div class="hsub">자료를 가져오면 굴릴 수 있는 돈부터 계산해요.</div><div class="actions" style="justify-content:flex-start"><button class="btn" onclick="openImport()">자료 가져오기</button></div></section></div>`;
-  return scopeControl()+`<div class="grid home-grid">${hero16()}${doui16()}${grow16()}${due16()}${save16()}${recent16(t)}${forecast16()}</div>`;
-};
 
 render();
 
