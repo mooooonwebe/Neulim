@@ -226,10 +226,16 @@ async function cloudPull(){
   if(row.created_at){cloudLast=row.created_at;try{localStorage.setItem('neullim_v3_cloud',row.created_at)}catch{}}
   return {value:row.value,at:row.created_at};
 }
+function cloudState(row){
+  let z=validateBackup(row.value);
+  let st=row.value&&row.value.settings;
+  if(st&&typeof st==='object'&&!Array.isArray(st))z.settings=st;
+  return z;
+}
 function cloudAdopt(row){
   let z;
   try{
-    z=validateBackup(row.value);
+    z=cloudState(row);
   }catch{return false}
   S=z;save();scope='전체';filterMonth=month;search='';reviewOnly=false;
   go('home',false);
@@ -242,7 +248,7 @@ function cloudRestore(){
     if(!row){$('modalBody').innerHTML='<p>클라우드에 백업이 없습니다.</p><div class="actions"><button class="plain" onclick="closeModal()">닫기</button></div>';return}
     let z;
     try{
-      z=validateBackup(row.value);
+      z=cloudState(row);
     }catch{
       $('modalBody').innerHTML='<div class="notice bad">백업 형식이 올바르지 않습니다.</div><div class="actions"><button class="plain" onclick="closeModal()">닫기</button></div>';return;
     }
