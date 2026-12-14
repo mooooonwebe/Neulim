@@ -1236,20 +1236,21 @@ function aiCtx(){
     if(prev>0)L.push('지난달 순지출 '+aiW(prev));
     const cats=aiCat(t.t).slice(0,8).map(([k,v])=>k+' '+aiW(v));
     L.push('이번 달 카테고리별 지출: '+(cats.length?cats.join(', '):'기록 없음'));
+    const nm=x=>String(x||'').replace(/\*\*/g,'··');
     const cards=debts.filter(isCard);
     if(cards.length){
       const cardSum=sum(cards,'balance');
       L.push('카드 '+cards.length+'장 · 등록 청구 잔액 합계 '+aiW(cardSum)+aiMan(cardSum));
-      for(const x of cards.slice(0,6))L.push('  · '+x.name+' 잔액 '+aiW(x.balance)+' · 결제일 '+(x.due||'미등록')+(x.payment>0?' · 등록 청구액 '+aiW(x.payment):''));
+      for(const x of cards.slice(0,6))L.push('  · '+nm(x.name)+' 잔액 '+aiW(x.balance)+' · 결제일 '+(x.due||'미등록')+(x.payment>0?' · 등록 청구액 '+aiW(x.payment):''));
     }else L.push('등록된 카드 없음');
     const loans=debts.filter(x=>x.kind==='대출');
     if(loans.length){
       const loanSum=sum(loans,'balance');
       L.push('대출 '+loans.length+'건 · 잔액 합계 '+aiW(loanSum)+aiMan(loanSum));
-      for(const x of loans.slice(0,6))L.push('  · '+x.name+' 잔액 '+aiW(x.balance)+(x.rate!=null?' · 연 '+pct(x.rate):'')+(x.due?' · 상환일 '+x.due:'')+(x.payment>0?' · 월 상환 '+aiW(x.payment):''));
+      for(const x of loans.slice(0,6))L.push('  · '+nm(x.name)+' 잔액 '+aiW(x.balance)+(x.rate!=null?' · 연 '+pct(x.rate):'')+(x.due?' · 상환일 '+x.due:'')+(x.payment>0?' · 월 상환 '+aiW(x.payment):''));
     }
     const up=scheduleRows().filter(r=>r.remaining>0&&r.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8);
-    if(up.length)L.push('다가오는 결제·상환: '+up.map(r=>r.date.slice(5).replace('-','/')+' '+r.name+' '+aiW(r.remaining)+(r.estimated?'(추정)':'')).join(', '));
+    if(up.length)L.push('다가오는 결제·상환: '+up.map(r=>r.date.slice(5).replace('-','/')+' '+nm(r.name)+' '+aiW(r.remaining)+(r.estimated?'(추정)':'')).join(', '));
     try{
       const rec=(recurringItems()||[]).slice(0,6);
       if(rec.length)L.push('반복 결제 후보: '+rec.map(r=>r.name+' 월 '+aiW(r.monthly)).join(', '));
