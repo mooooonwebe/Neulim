@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko" data-wide><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>늘림.</title>
-<meta name="description" content="늘림. — 가계부, 자산, 가용자금을 한 곳에서 관리하는 개인 금융 관리 앱. 입력한 기록은 내 브라우저에만 저장됩니다.">
+<meta name="description" content="늘림. — 가계부, 자산, 가용자금을 한 곳에서 관리하는 개인 금융 관리 앱. 입력한 기록은 내 브라우저와 클라우드 백업에 저장됩니다.">
 <meta name="theme-color" content="#176653">
 <meta name="color-scheme" content="light">
 <meta name="mobile-web-app-capable" content="yes">
@@ -401,7 +401,7 @@ function attachCardTxFields(form,selected,type){let holder=document.createElemen
 
 
 /* V0.15 — 가용자금(월급날까지 쓸 수 있는 돈) · 절약(반복 결제) · 지원사업(예시 카탈로그)
-   모든 계산은 브라우저 안에서 저장된 장부 데이터만 사용합니다. 외부 전송 없음. */
+   모든 계산은 저장된 장부 데이터만 사용합니다. 금융 API 조회는 하지 않습니다. */
 const PLAN_TABS=[['cash','가용자금'],['save','절약'],['aid','지원사업']];
 const PLAN_TITLES={cash:'가용자금',save:'절약',aid:'지원사업'};
 let planTab='cash';
@@ -819,7 +819,7 @@ function aidView(){
       ${sel('household','가구 형태',SUPPORT_HOUSEHOLD,q.household)}
       <label>월 소득 (원, 선택)<input type="number" min="0" step="100000" value="${esc(q.income)}" onchange="setSupport('income',this.value)"></label>
     </div>
-    <div class="mini">입력한 조건은 이 브라우저에만 저장됩니다. 중위소득·재산 기준은 입력값으로 판정하지 않습니다.</div>
+    <div class="mini">입력한 조건은 앱에 저장됩니다. 중위소득·재산 기준은 입력값으로 판정하지 않습니다.</div>
   </section>`;
   const banner=`<div class="notice bad"><b>예시 카탈로그입니다.</b> 이 목록은 앱에 내장된 예시 항목으로, 실제 정부·지자체 공고가 아닙니다. 요건과 지원 내용은 실제와 다를 수 있습니다. 실시간 공고 검색은 공공 API·백엔드 연결이 필요하며 이 파일에는 연결되어 있지 않습니다.</div>`;
   const row=(x)=>{
