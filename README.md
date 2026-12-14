@@ -2,8 +2,8 @@
 
 가계부·자산·가용자금을 한 곳에서 관리하는 개인 금융 관리 웹 앱(PWA).
 
-- 주소: https://mooooonwebe.github.io/neullim/
-- 개인정보처리방침: https://mooooonwebe.github.io/neullim/privacy.html
+- 주소: https://mooooonwebe.github.io/Neulim/
+- 개인정보처리방침: https://mooooonwebe.github.io/Neulim/privacy.html
 
 ## 특징
 
