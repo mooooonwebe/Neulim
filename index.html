@@ -1710,7 +1710,7 @@ function investFieldsHTML(x){
     `<div class="stock-edit"><div class="stock-edit-head"><span>보유 종목</span><span class="muted">코드 6자리 또는 심볼</span></div>`+
     `<div id="stockRows">${(list.length?list:[{code:'',qty:'',avg:'',name:''}]).map(stockRowHTML).join('')}</div>`+
     `<button type="button" class="plain small" onclick="addStockRow()">+ 종목 추가</button></div>`+
-    field('예수금 (원)','cash',x.cash==null?'':x.cash,'number','min="0" step="1"')+
+    field('예수금 (원)','cash',x.cash==null?'':x.cash,'number','min="0" step="1" oninput="syncStockValue()"')+
     '<div class="mini">종목과 수량을 넣으면 잔액은 현재가로 자동 계산됩니다. 평균 매입단가를 넣으면 평가손익까지 보여줍니다.</div>';
 }
 function addStockRow(){
@@ -1818,11 +1818,11 @@ function quoteCard(){
   if(!rows.length)return `<section class="card q20"><div class="head"><h2>보유 종목</h2>${btn}</div>`+
     '<div class="empty">종목 코드와 수량을 넣으면 현재가로 평가금액이 갱신됩니다.</div>'+
     '<div class="actions" style="justify-content:flex-start"><button class="plain small" onclick="addStockAsset()">+ 종목 연결</button></div></section>';
-  let value=0,cost=0,costOk=true,prevDelta=0,prevOk=false,cashTotal=0;
+  let value=0,cost=0,costOk=true,prevDelta=0,prevOk=false,cashTotal=0,priced=0;
   for(const a of inScope)cashTotal+=Number(a.cash)||0;
   const lines=rows.map(({a,s})=>{
     const e=qGet(s.code),qty=Number(s.qty),price=e?e.price:null,amt=price==null?null:price*qty;
-    if(amt!=null)value+=amt;
+    if(amt!=null){value+=amt;priced++}
     if(Number(s.avg)>0)cost+=Number(s.avg)*qty;else costOk=false;
     if(e&&e.prev){prevDelta+=(e.price-e.prev)*qty;prevOk=true}
     const chg=e&&e.prev?((e.price-e.prev)/e.prev*100):null;
@@ -1836,7 +1836,7 @@ function quoteCard(){
   }).join('');
   const profit=costOk&&cost>0?value-cost:null;
   const cashMetric=cashTotal>0?`<div class="metric"><div class="muted">예수금</div><div class="number">${won(cashTotal)}</div></div>`:'';
-  const metrics=costOk&&cost>0
+  const metrics=costOk&&cost>0&&priced
     ? `<div class="q-metrics"><div class="metric"><div class="muted">매입금액</div><div class="number ${profit>0?'return-positive':profit<0?'return-negative':''}">${won(cost)}</div></div>`+
       `<div class="metric"><div class="muted">평가손익</div><div class="number ${profit>0?'return-positive':profit<0?'return-negative':''}">${profit>0?'+':''}${won(profit)}</div></div>`+
       `<div class="metric"><div class="muted">수익률</div><div class="number ${profit>0?'return-positive':profit<0?'return-negative':''}">${(profit/cost*100).toFixed(1)}%</div></div>${cashMetric}</div>`
@@ -1845,7 +1845,7 @@ function quoteCard(){
   const foot=qBusy?'시세 불러오는 중…':qError||(stamp?'지연 시세 · '+qClock(stamp)+' 기준 · 야후 파이낸스':'시세 확인 전');
   const notes='약 20분 지연된 참고용 시세입니다. 실제 잔고는 증권사 앱에서 확인하세요.';
   return `<section class="card q20"><div class="head"><h2>보유 종목</h2>${btn}</div>`+
-    `<div class="q-top"><div><div class="muted">평가금액</div><div class="number">${won(value)}</div></div>${metrics}</div>`+
+    `<div class="q-top"><div><div class="muted">평가금액</div><div class="number">${priced?won(value):'—'}</div></div>${metrics}</div>`+
     lines+
     `<div class="q-foot muted">${esc(foot)}</div>`+
     `<div class="mini">${esc(notes)}</div>`+
