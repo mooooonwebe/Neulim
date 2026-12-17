@@ -1,8 +1,9 @@
 /* 늘림. 서비스 워커
    앱 껍데기(HTML·아이콘·매니페스트·정책)만 캐시합니다.
-   사용자가 입력한 재무 데이터는 localStorage와 Supabase 클라우드 백업에 있고, 여기로는 오지 않습니다. */
+   사용자가 입력한 재무 데이터는 localStorage와 Supabase 클라우드 백업에 있고, 여기로는 오지 않습니다.
+   V0.20: 앱 껍데기 목록에 없는 같은 출처 요청(시세 조회 등)은 캐시하지 않고 네트워크로 보냅니다. */
 
-const CACHE = 'neullim-v10';
+const CACHE = 'neullim-v11';
 const CORE = [
   './',
   './index.html',
@@ -35,6 +36,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  const path = url.pathname.replace(/^\/Neulim\//, '/');
+  const isShell = CORE.some((p) => path === new URL(p, self.registration.scope).pathname.replace(/^\/Neulim\//, ''));
 
   // 화면 이동은 네트워크 우선, 실패하면 캐시된 index.html
   if (req.mode === 'navigate') {
@@ -52,7 +55,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 정적 자산은 캐시 우선
+  // 앱 껍데기만 캐시 우선, 그 밖의 요청은 네트워크 그대로
+  if (!isShell) return;
   event.respondWith(
     caches.match(req).then((hit) => {
       if (hit) return hit;

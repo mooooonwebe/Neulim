@@ -228,6 +228,30 @@ details.cash-group .row{padding:10px 0;min-height:0}
 }
 @media(max-width:900px){.ai-wrap{max-height:none}}
 </style>
+<style id="v21">
+/* V0.20 시안 — 보유 종목 시세 카드. 바탕·헤어라인·브랜드 한 색은 그대로. */
+.q20 .q-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin:0 0 4px}
+.q20 .q-top .number{font-size:clamp(26px,7vw,32px);margin-top:2px}
+.q20 .q-metrics{display:flex;gap:20px;flex-wrap:wrap}
+.q20 .q-metrics .number{font-size:17px;margin-top:2px}
+.q20 .q-row{padding:12px 0;min-height:56px;gap:10px}
+.q20 .q-row .grow b{font-size:14px}
+.q20 .q-row .muted{font-size:12.5px;margin-top:1px}
+.q20 .q-row .right b{font-size:14px}
+.q20 .q-foot{margin-top:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.q20 .q-foot .tag{font-size:12px}
+.q-chg{display:inline-block;font-size:12px;font-variant-numeric:tabular-nums;margin-top:1px}
+.stock-edit{border-top:1px solid var(--line);padding-top:12px;margin:12px 0 0}
+.stock-edit-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;margin-bottom:8px}
+.stock-edit-head .muted{font-weight:400;font-size:12px}
+.stock-edit>.plain{margin-top:4px}
+.srow{margin-bottom:10px}
+.srow-grid{display:grid;grid-template-columns:1fr .7fr 1fr 40px;gap:6px;align-items:center}
+.srow input{min-height:42px;padding:8px 10px;font-size:13px}
+.srow .plain{min-height:42px;width:40px;padding:0;font-size:13px;color:var(--muted)}
+.srow .srow-name{width:100%;margin-top:6px;min-height:40px;font-size:13px;background:var(--surface);border-color:var(--line)}
+@media(max-width:400px){.srow-grid{grid-template-columns:1.05fr .65fr 1fr 38px;gap:4px}.srow input{padding:8px 6px;font-size:12.5px}.srow .plain{width:38px}}
+</style>
 </head><body data-view="landing"><div id="landing" class="nl-site">
 <header class="nl-header nl-wrap"><a class="nl-brand" href="#" aria-label="늘림. 홈"><svg viewBox="0 0 292 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 0H31V24H112V41H12Z M0 49H124V66H0Z M12 74H112V105H30V112H114V124H12V93H94V86H12Z"/><path d="M142 0H214V37H160V45H216V60H142V22H196V15H142Z M230 0H249V63H230Z M151 74H249V124H151Z M170 90V108H230V90Z" fill-rule="evenodd"/><rect class="mark-dot" x="271" y="103" width="21" height="21"/></svg></a><nav aria-label="홈페이지 메뉴"><a class="nl-nav-link" href="#product">서비스 소개</a><a class="nl-enter" href="#app">서비스 열기 <span aria-hidden="true">↗</span></a></nav></header>
 <main id="nl-main">
@@ -241,6 +265,7 @@ details.cash-group .row{padding:10px 0;min-height:0}
 <div class="nl-features"><article><h3>가계부</h3><p>수입·지출과 결제 내역을 한 곳에서 관리합니다.</p></article><article><h3>자산관리</h3><p>계좌, 투자자산, 카드와 대출을 연결합니다.</p></article><article><h3>순자산 전망</h3><p>수입·지출 추세에 따른 미래 자산을 계산합니다.</p></article></div></div></section>
 <section class="nl-finale" id="nlFinal"><div class="nl-wrap nl-final-inner"><div class="nl-final-top"><h2>앞으로의 자산을<br>계획해 보세요.</h2><a href="#app" class="nl-final-enter">서비스 열기 <span aria-hidden="true">↗</span></a></div><div class="nl-final-mark" id="nlFinalMark" aria-label="늘림."><svg viewBox="0 0 292 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 0H31V24H112V41H12Z M0 49H124V66H0Z M12 74H112V105H30V112H114V124H12V93H94V86H12Z"/><path d="M142 0H214V37H160V45H216V60H142V22H196V15H142Z M230 0H249V63H230Z M151 74H249V124H151Z M170 90V108H230V90Z" fill-rule="evenodd"/><rect class="mark-dot" x="271" y="103" width="21" height="21"/></svg></div><footer class="nl-footer"><span>© 늘림.</span><a href="#" id="nlBackTop">맨 위로 ↑</a></footer></div></section>
 </main></div><div class="layout"><aside class="side"><div class="brand"><a href="#" aria-label="브랜드 홈페이지">늘림<span>.</span></a></div><nav class="nav" id="nav" aria-label="주 메뉴"></nav></aside><main class="main"><header class="top"><div><h1 id="title"></h1></div><div class="topright"><button class="plain" onclick="hardRefresh()" aria-label="새로고침" title="새로고침" id="refreshBtn"></button><button class="plain" onclick="go('settings')" aria-label="설정" title="설정" id="settingsBtn"></button><button class="btn" onclick="openImport()" id="importBtn"></button></div></header><div id="banner"></div><div id="root"></div></main></div><dialog id="modal"><div class="dialoghead"><h2 id="modalTitle"></h2><button aria-label="닫기" onclick="closeModal()">×</button></div><div id="modalBody"></div></dialog><div id="toast" class="toast" hidden></div><script>
+const LOCAL_ONLY=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||/[?&]preview=1/.test(location.search);
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), won=x=>Math.round(Number(x)||0).toLocaleString('ko-KR')+'원', pct=x=>(Number(x)||0).toFixed(1)+'%', uid=()=>globalThis.crypto?.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2), date=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`, today=date(new Date()), month=today.slice(0,7), plus=n=>{let d=new Date();d.setDate(d.getDate()+n);return date(d)}, days=d=>Math.round((new Date(d+'T00:00:00')-new Date(today+'T00:00:00'))/86400000), num=x=>Number(String(x??'').replace(/[,원₩\s]/g,'')), validDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&!isNaN(Date.parse(x))&&new Date(x+'T00:00:00').getDate()===Number(x.slice(-2));
 const paths={home:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/>',wallet:'<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 8h18m-5 4h5v4h-5a2 2 0 0 1 0-4z"/>',ledger:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M8 7h9m-9 5h9m-9 5h5"/>',bot:'<rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6M2 12v4m20-4v4"/>',radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 7-7"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m10 2-1 3-3 1-3 1 1 3-1 3 3 2 1 3 3 1 2 3 2-3 3-1 1-3 3-2-1-3 1-3-3-1-3-1-1-3z"/>',upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/>',card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h4"/>',bank:'<path d="m3 8 9-5 9 5H3zm2 2v8m7-8v8m7-8v8M3 21h18"/>',trend:'<path d="m3 17 6-6 4 4 8-8m-6 0h6v6"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',check:'<path d="m5 12 4 4L19 6"/>',file:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h8"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/>',spark:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',arrow:'<path d="m9 6 6 6-6 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',brief:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 13h18"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>'};const icon=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${paths[k]||paths.file}</svg>`, tile=(k,c='')=>`<div class="tile ${c}">${icon(k)}</div>`;
 const demo=()=>({demo:true,assets:[{id:'a1',name:'생활비 계좌',kind:'현금·예금',value:2400000,cost:2400000,scope:'개인',date:today},{id:'a2',name:'정기예금',kind:'현금·예금',value:5000000,cost:5000000,scope:'개인',date:today},{id:'a3',name:'ETF 예시',kind:'투자',value:6200000,cost:5800000,scope:'개인',date:today},{id:'a4',name:'사업 운영계좌',kind:'현금·예금',value:900000,cost:900000,scope:'사업',date:today}],debts:[{id:'d1',name:'신용대출 A',kind:'대출',balance:7000000,rate:5.8,due:plus(12),payment:180000,fee:0,scope:'개인',date:today},{id:'d2',name:'카드 A',kind:'카드',balance:385000,rate:0,due:plus(4),payment:385000,fee:0,scope:'개인',date:today}],tx:[['월 급여',2450000,'수입','급여','개인',month+'-01'],['외주 정산',320000,'수입','사업소득','사업',today],['월세',430000,'지출','주거','개인',month+'-01'],['동네마트',46800,'지출','식비','개인',today],['버스 교통',12500,'지출','교통','개인',today],['디자인 도구 구독',29000,'지출','구독','사업',month+'-05'],['디자인 도구 구독',29000,'지출','구독','사업',monthShift(month,-1)+'-05'],['디자인 도구 구독',29000,'지출','구독','사업',monthShift(month,-2)+'-05'],['스트리밍 구독',17000,'지출','구독','개인',month+'-08'],['스트리밍 구독',17000,'지출','구독','개인',monthShift(month,-1)+'-08'],['스트리밍 구독',17000,'지출','구독','개인',monthShift(month,-2)+'-08'],['카페',5500,'지출','식비','개인',today]].map((t,i)=>({id:'t'+i,name:t[0],amount:t[1],type:t[2],category:t[3],scope:t[4],date:t[5],source:'가상 예시',account:'',review:false})),rules:{},imports:[],tasks:{},goal:0,chat:[],settings:{}});const blank=()=>({demo:false,assets:[],debts:[],tx:[],rules:{},imports:[],tasks:{},goal:0,chat:[],settings:{}});let S;try{S=JSON.parse(localStorage.getItem('neullim_v3'))||demo()}catch{S=demo()}let page='home',scope='전체',filterMonth=month,search='',reviewOnly=false,importTab='text',pending=[],errors=[],pendingSource='',toastTimer;const save=()=>{prepareBook();recalcBook();try{localStorage.setItem('neullim_v3',JSON.stringify(S))}catch{toast('저장할 수 없습니다. 백업을 내보내세요.')}try{localStorage.setItem('neullim_v3_at',new Date().toISOString())}catch{}cloudSchedule()}, toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3000)}, sum=(a,k)=>a.reduce((v,x)=>v+(Number(x[k])||0),0), scoped=a=>a.filter(t=>scope==='전체'||t.scope===scope), totals=()=>{let a=scoped(S.assets),d=scoped(S.debts),t=scoped(S.tx).filter(x=>x.date.startsWith(filterMonth)&&x.date<=today);return {a:sum(a,'value'),d:sum(d,'balance'),inc:sum(t.filter(x=>x.type==='수입'),'amount'),out:expenseTotal(t),t}};
@@ -264,7 +289,7 @@ function home(){
   return scopeControl()+`<div class="grid home-grid">${hero16()}${assetHome()}${due16()}${recent16(t)}${forecast16()}</div>`;
 }
 function ledger(){let t=totals(),rows=t.t.filter(x=>(!reviewOnly||needsReview(x))&&(!search||[x.name,x.category,x.account].join(' ').toLowerCase().includes(search.toLowerCase()))).sort((a,b)=>b.date.localeCompare(a.date)),cats={};t.t.filter(x=>['지출','환불'].includes(x.type)).forEach(x=>cats[x.category]=(cats[x.category]||0)+(x.type==='환불'?-1:1)*x.amount);let interest=t.t.filter(x=>x.type==='대출상환'&&x.principal!=null).reduce((a,x)=>a+x.amount-x.principal,0);if(interest)cats['이자']=(cats['이자']||0)+interest;return scopeControl()+`<div class="grid"><div class="stack">${card('거래내역',`<div class="controls"><input aria-label="거래 검색" placeholder="거래처 검색" value="${esc(search)}" onchange="search=this.value;render()"><label class="switch" style="margin:0"><input type="checkbox" ${reviewOnly?'checked':''} onchange="reviewOnly=this.checked;render()">확인 필요만</label></div><div class="tablewrap"><table><thead><tr><th>날짜 / 거래처</th><th>분류</th><th>금액</th><th>상태</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.name)}</b><div class="muted">${esc(x.date)} · <span class="cate-inline">${esc(x.category)} · </span>${esc(x.scope)}${x.time?' · '+esc(x.time):''}${linkSummary(x)}</div></td><td>${esc(x.category)}</td><td class="${x.type==='수입'||x.type==='환불'?'positive':''}">${txSign(x)}${won(x.amount)}</td><td><button class="${needsReview(x)?'secondary':'plain'} small" onclick="editTx('${x.id}')">${needsReview(x)?'확인':'수정'}</button></td></tr>`).join('')}</tbody></table>${rows.length?'':'<div class="empty">거래내역 없음</div>'}</div>`,'<button class="plain small add-action" onclick="editTx()">+ 거래 추가</button>')}</div><div class="stack">${card('월간 요약',`<div class="split">${metric('수입',won(t.inc),'positive')}${metric('순지출',won(t.out))}</div><div class="row"><span class="grow">수입·지출 차액</span><b>${won(t.inc-t.out)}</b></div>`)}${(()=>{let ent=Object.entries(cats).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...Object.values(cats));let bar=([k,v])=>`<div style="margin:10px 0"><div class="head" style="margin:0;min-height:28px"><b>${esc(k)}</b><span>${won(v)}</span></div><div class="progress"><i style="width:${Math.max(0,v)/mx*100}%"></i></div></div>`;let top=ent.slice(0,4).map(bar).join(''),rest=ent.slice(4);return card('소비 분류',ent.length?top+(rest.length?`<details class="cash-group"><summary class="muted" style="padding:8px 0">나머지 ${rest.length}개 분류 보기 ▾</summary>${rest.map(bar).join('')}</details>`:''):'<div class="empty">지출내역 없음</div>')})()}</div></div>`}
-function assets(){let t=totals(),allA=scoped(S.assets),allD=scoped(S.debts),inv=allA.filter(x=>x.kind==='투자'),known=inv.filter(x=>x.cost!=null),cost=sum(known,'cost'),value=sum(known,'value');let aKinds=['현금·예금','투자','부동산','자동차','기타'].filter(k=>allA.some(x=>x.kind===k));let assetGroups=aKinds.map(k=>{let items=allA.filter(x=>x.kind===k),tot=sum(items,'value');return `<details class="cash-group"><summary class="row" style="list-style:none;border-bottom:0">${tile(k==='투자'?'trend':'bank','blue')}<span class="grow"><b>${esc(k)}</b><span class="muted">계좌 ${items.length}개</span></span><b class="right">${won(tot)}</b></summary>${items.map(x=>`<div class="row" style="padding-left:12px"><div class="grow"><b>${esc(x.name)}</b><div class="muted">${esc(x.scope)} · ${esc(x.date||'기준일 미상')}</div></div><div class="right"><b>${won(x.value)}</b><button class="plain small" onclick="editAsset('${x.id}')">수정</button></div></div>`).join('')}</details>`}).join('')||'<div class="empty">등록된 자산 없음</div>';let dKinds=['카드','대출','기타'].filter(k=>allD.some(x=>x.kind===k));let debtGroups=dKinds.map(k=>{let items=allD.filter(x=>x.kind===k),tot=sum(items,'balance');return `<details class="cash-group"><summary class="row" style="list-style:none;border-bottom:0">${tile(k==='카드'?'card':'bank')}<span class="grow"><b>${esc(k)}</b><span class="muted">${items.length}건</span></span><b class="right">${won(tot)}</b></summary>${items.map(x=>`<div class="row" style="padding-left:12px"><div class="grow"><b>${esc(x.name)}</b><div class="muted">${x.kind==='대출'?(x.rate==null?'금리 미확인':pct(x.rate))+' · ':''}${esc(x.scope)}</div></div><div class="right"><b>${won(x.balance)}</b><button class="plain small" onclick="editDebt('${x.id}')">수정</button></div></div>`).join('')}</details>`}).join('')||'<div class="empty">등록된 부채 없음</div>';return scopeControl()+`<div class="grid"><div class="stack">${card('보유 자산',`<div class="amount">${won(t.a)}</div>${assetGroups}`,'<button class="plain small add-action" onclick="editAsset()">+ 자산 추가</button>')}<section class="card"><details><summary class="head" style="margin:0;cursor:pointer;list-style:none"><h2>자산 변동 이력</h2><span class="muted">그래프 보기 ▾</span></summary><div style="margin-top:12px">${historyBody()}</div></details></section></div><div class="stack">${card('부채 및 카드',`<div class="amount">${won(t.d)}</div>${debtGroups}`,'<button class="plain small add-action" onclick="editDebt()">+ 부채 추가</button>')}${card('결제 및 상환 일정',dueRows())}<section class="card"><details><summary class="head" style="margin:0;cursor:pointer;list-style:none"><h2>대환대출 계산기</h2><span class="muted">열기 ▾</span></summary><div style="margin-top:12px"><label for="loanSelect">대출 선택</label><select id="loanSelect" onchange="calcLoan()"><option value="">대출 선택</option>${allD.filter(x=>x.kind==='대출').map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><div class="split"><div><label for="newRate">비교 금리 (%)</label><input id="newRate" type="number" min="0" max="100" step=".1" value="4" oninput="calcLoan()"></div><div><label for="fee">전환 비용 (원)</label><input id="fee" type="number" min="0" value="0" oninput="calcLoan()"></div></div><div id="loanResult" class="notice">대출 선택 후 계산</div></div></details></section></div></div>`}
+function assets(){let t=totals(),allA=scoped(S.assets),allD=scoped(S.debts),inv=allA.filter(x=>x.kind==='투자'),known=inv.filter(x=>x.cost!=null),cost=sum(known,'cost'),value=sum(known,'value');let aKinds=['현금·예금','투자','부동산','자동차','기타'].filter(k=>allA.some(x=>x.kind===k));let assetGroups=aKinds.map(k=>{let items=allA.filter(x=>x.kind===k),tot=sum(items,'value');return `<details class="cash-group"><summary class="row" style="list-style:none;border-bottom:0">${tile(k==='투자'?'trend':'bank','blue')}<span class="grow"><b>${esc(k)}</b><span class="muted">계좌 ${items.length}개</span></span><b class="right">${won(tot)}</b></summary>${items.map(x=>`<div class="row" style="padding-left:12px"><div class="grow"><b>${esc(x.name)}</b><div class="muted">${esc(x.scope)} · ${esc(x.date||'기준일 미상')}${stockNote(x)}</div></div><div class="right"><b>${won(x.value)}</b><button class="plain small" onclick="editAsset('${x.id}')">수정</button></div></div>`).join('')}</details>`}).join('')||'<div class="empty">등록된 자산 없음</div>';let dKinds=['카드','대출','기타'].filter(k=>allD.some(x=>x.kind===k));let debtGroups=dKinds.map(k=>{let items=allD.filter(x=>x.kind===k),tot=sum(items,'balance');return `<details class="cash-group"><summary class="row" style="list-style:none;border-bottom:0">${tile(k==='카드'?'card':'bank')}<span class="grow"><b>${esc(k)}</b><span class="muted">${items.length}건</span></span><b class="right">${won(tot)}</b></summary>${items.map(x=>`<div class="row" style="padding-left:12px"><div class="grow"><b>${esc(x.name)}</b><div class="muted">${x.kind==='대출'?(x.rate==null?'금리 미확인':pct(x.rate))+' · ':''}${esc(x.scope)}</div></div><div class="right"><b>${won(x.balance)}</b><button class="plain small" onclick="editDebt('${x.id}')">수정</button></div></div>`).join('')}</details>`}).join('')||'<div class="empty">등록된 부채 없음</div>';return scopeControl()+`<div class="grid"><div class="stack">${card('보유 자산',`<div class="amount">${won(t.a)}</div>${assetGroups}`,'<button class="plain small add-action" onclick="editAsset()">+ 자산 추가</button>')}<section class="card"><details><summary class="head" style="margin:0;cursor:pointer;list-style:none"><h2>자산 변동 이력</h2><span class="muted">그래프 보기 ▾</span></summary><div style="margin-top:12px">${historyBody()}</div></details></section></div><div class="stack">${card('부채 및 카드',`<div class="amount">${won(t.d)}</div>${debtGroups}`,'<button class="plain small add-action" onclick="editDebt()">+ 부채 추가</button>')}${card('결제 및 상환 일정',dueRows())}<section class="card"><details><summary class="head" style="margin:0;cursor:pointer;list-style:none"><h2>대환대출 계산기</h2><span class="muted">열기 ▾</span></summary><div style="margin-top:12px"><label for="loanSelect">대출 선택</label><select id="loanSelect" onchange="calcLoan()"><option value="">대출 선택</option>${allD.filter(x=>x.kind==='대출').map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><div class="split"><div><label for="newRate">비교 금리 (%)</label><input id="newRate" type="number" min="0" max="100" step=".1" value="4" oninput="calcLoan()"></div><div><label for="fee">전환 비용 (원)</label><input id="fee" type="number" min="0" value="0" oninput="calcLoan()"></div></div><div id="loanResult" class="notice">대출 선택 후 계산</div></div></details></section></div></div>`}
 function calcLoan(){let x=S.debts.find(x=>x.id===$('loanSelect').value);if(!x)return $('loanResult').textContent='대출 선택 후 계산';if(x.rate==null)return $('loanResult').textContent='기존 금리 자료가 필요합니다.';let r=num($('newRate').value),f=num($('fee').value);if(!Number.isFinite(r)||r<0||r>100||!Number.isFinite(f)||f<0)return $('loanResult').textContent='유효한 금리와 비용을 입력하세요.';let s=x.balance*(x.rate-r)/100;$('loanResult').innerHTML=`연간 이자 차이 <b>${won(s)}</b><br>첫해 비용 차감 효과 <b>${won(s-f)}</b><br>비용 회수기간 ${s>0?(f/s*12).toFixed(1)+'개월':'절감 없음'}`}
 const categories=['식비','교통','주거','통신','쇼핑','구독','교육','의료','사업비','급여','사업소득','기타소득','이체','대출상환','이자','기타'];const opts=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');const field=(n,k,v='',type='text',extra='')=>`<label>${n}<input name="${k}" type="${type}" value="${esc(v)}" ${extra}></label>`;const selectField=(n,k,a,v)=>`<label>${n}<select name="${k}">${opts(a,v)}</select></label>`;function modal(n,html){$('modalTitle').textContent=n;$('modalBody').innerHTML=html;if(!$('modal').open){try{history.pushState({modal:true},'','#app')}catch{}$('modal').showModal()}}
 function closeModal(){if($('modal').open){$('modal').close();}}
@@ -323,6 +348,7 @@ function cloudStatusText(){
 }
 function refreshCloudStatus(){let el=$('cloudStatus');if(el)el.innerHTML=cloudStatusText()}
 async function cloudPush(silent,keepalive){
+  if(LOCAL_ONLY)return;
   if(S.demo){if(!silent)toast('예시 데이터는 클라우드에 백업하지 않습니다');return}
   if(cloudBusy){cloudQueued=true;cloudQueuedSilent=cloudQueuedSilent&&!!silent;return}
   cloudBusy=true;cloudStatus='syncing';refreshCloudStatus();
@@ -344,6 +370,7 @@ async function cloudPush(silent,keepalive){
   }
 }
 function cloudSchedule(){
+  if(LOCAL_ONLY)return;
   if(S.demo)return;
   clearTimeout(cloudTimer);
   cloudTimer=setTimeout(()=>{cloudTimer=null;cloudPush(true)},2500);
@@ -391,6 +418,7 @@ function cloudRestore(){
   }).catch(()=>{closeModal();toast('클라우드에 연결할 수 없습니다')});
 }
 async function cloudBoot(){
+  if(LOCAL_ONLY){refreshCloudStatus();return}
   let localAt=cloudRead('neullim_v3_at'),hasLocal=cloudRead('neullim_v3')!=null,row=null;
   try{row=await cloudPull()}catch{cloudStatus='error';refreshCloudStatus();return}
   if(!row){
@@ -485,7 +513,7 @@ function editTx(id,seed={}){let old=S.tx.find(x=>x.id===id),x=old||{name:'',date
 let form=$('editForm'),selected={fromId:x.fromId||'',toId:x.toId||'',principal:x.principal??'',refundOf:x.refundOf||'',installments:x.installments||1,firstDue:x.firstDue||'',scheduleDue:x.scheduleDue||''};function updateLinkFields(){for(let key of Object.keys(selected))if(form.elements[key])selected[key]=form.elements[key].value;let type=form.elements.type.value,sc=form.elements.scope.value;let cash=available.filter(a=>a.side==='asset'&&a.x.kind==='현금·예금'),cards=available.filter(a=>a.side==='debt'&&a.x.kind==='카드'),loans=available.filter(a=>a.side==='debt'&&a.x.kind==='대출');let localCash=cash.filter(a=>a.x.scope===sc),localCards=cards.filter(a=>a.x.scope===sc),localLoans=loans.filter(a=>a.x.scope===sc);let src=type==='지출'?[...localCash,...localCards]:type==='수입'||type==='환불'?[]:localCash;let dst=type==='수입'?localCash:type==='환불'?[...localCash,...localCards]:type==='이체'?cash:type==='카드대금납부'?localCards:type.includes('대출')?localLoans:[];let infer=(list,key)=>{if(list.some(a=>a.x.id===selected[key]))return selected[key];let m=list.filter(a=>normalize(a.x.name)===normalize(x.account));return m.length===1?m[0].x.id:''};$('linkFields').innerHTML=(src.length||!['수입','환불'].includes(type)?selectAccounts(type==='지출'?'결제 계좌·카드':'출금 계좌','fromId',src,infer(src,'fromId')):'')+(dst.length||type!=='지출'?selectAccounts(type==='이체'?'입금 계좌':type.includes('대출')?'상환할 대출':type==='카드대금납부'?'납부할 카드':type==='환불'?'환불 계좌·카드':'입금 계좌','toId',dst,infer(dst,'toId')):'')+(type==='대출상환'?field('상환액 중 원금 (원)','principal',selected.principal,'number','required min="0" step="1"'):'')+(type==='환불'?`<label>원거래 (선택)<select name="refundOf"><option value="">선택 안 함</option>${S.tx.filter(t=>t.type==='지출'&&t.scope===sc).sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<option value="${esc(t.id)}" ${t.id===selected.refundOf?'selected':''}>${esc(t.date)} · ${esc(t.name)} · ${won(t.amount)}</option>`).join('')}</select></label>`:'')+(!old&&!available.length?'<div class="mini">계좌를 먼저 등록하면 잔액에 반영할 수 있습니다.</div>':'');attachCardTxFields(form,selected,type);if(type==='환불'&&form.elements.refundOf)form.elements.refundOf.onchange=()=>{let o=S.tx.find(t=>t.id===form.elements.refundOf.value);if(o){if(form.elements.toId&&[...form.elements.toId.options].some(p=>p.value===o.fromId))form.elements.toId.value=o.fromId||'';form.elements.category.value=o.category;}}}
 form.elements.type.onchange=updateLinkFields;form.elements.scope.onchange=updateLinkFields;updateLinkFields();form.onsubmit=e=>{e.preventDefault();let f=formData(),t={...x,...f,id:id||uid(),amount:Number(f.amount),sameDay:!!f.sameDay,review:false,source:x.source||'직접 등록',time:cleanTime(f.time),fromId:f.fromId||'',toId:f.toId||'',refundOf:f.refundOf||'',principal:f.type==='대출상환'?Number(f.principal):null};delete t.remember;t.installments=t.type==='지출'&&isCard(accountBy(t.fromId)?.x)?Number(f.installments||1):1;t.firstDue=t.installments>1?f.firstDue||'':'';t.scheduleDue=['카드대금납부','대출상환','대출원금상환'].includes(t.type)?f.scheduleDue||'':'';let fail=m=>{$('txValidation').textContent=m};if(!validDate(t.date)||t.date>today||!Number.isSafeInteger(t.amount)||t.amount<=0)return fail('거래일과 금액을 확인하세요.');if(t.type==='대출상환'&&(!Number.isSafeInteger(t.principal)||t.principal<0||t.principal>t.amount))return fail('원금은 상환액 이하여야 합니다.');if(!Number.isInteger(t.installments)||t.installments<1||t.installments>36||t.firstDue&&(!validDate(t.firstDue)||t.firstDue<t.date))return fail('할부 개월 또는 첫 결제일을 확인하세요.');if(t.scheduleDue){if(!hasLink(t))return fail('납부 계좌를 선택하세요.');let debt=S.debts.find(x=>x.id===t.toId),bill=debt&&(isCard(debt)?cardBills(debt).find(b=>b.due===t.scheduleDue):debt.due===t.scheduleDue?{amount:debt.payment}:null);if(!bill||sum(S.tx.filter(a=>a.id!==t.id&&a.toId===t.toId&&a.scheduleDue===t.scheduleDue&&hasLink(a)),'amount')+t.amount>bill.amount)return fail('남은 청구액 또는 상환액을 확인하세요.');}if(t.type==='이체'&&t.fromId&&t.fromId===t.toId)return fail('다른 계좌를 선택하세요.');if(t.refundOf){let o=S.tx.find(t0=>t0.id===t.refundOf&&t0.type==='지출');let prior=sum(S.tx.filter(t0=>t0.refundOf===t.refundOf&&t0.id!==t.id),'amount');if(!o||o.date>t.date||prior+t.amount>o.amount)return fail('원거래의 남은 환불 가능 금액을 확인하세요.');if(o.fromId&&t.toId&&o.fromId!==t.toId)return fail('원거래와 같은 계좌·카드를 선택하세요.');if(o.fromId&&!t.toId)t.toId=o.fromId;t.category=o.category;}
 if(old&&S.tx.some(t0=>t0.refundOf===id)&&(t.type!=='지출'||sum(S.tx.filter(t0=>t0.refundOf===id),'amount')>t.amount||S.tx.some(t0=>t0.refundOf===id&&(t0.date<t.date||t0.scope!==t.scope||t0.toId&&t.fromId!==t0.toId))))return fail('연결된 환불 거래를 먼저 수정하세요.');if((t.fromId||t.toId)&&!hasLink(t))return fail('거래 유형에 맞는 계좌를 모두 선택하거나 연결하지 않고 저장하세요.');t.account=effects(t).map(([id])=>accountBy(id)?.x.name).join(' → ')||x.account||'';t.review=!hasLink(t);if(f.remember)Object.defineProperty(S.rules,normalize(f.name),{value:{category:t.category,scope:t.scope},enumerable:true,writable:true,configurable:true});if(old)S.tx=S.tx.map(t0=>t0.id===id?t:t0);else S.tx.push(t);save();closeModal();render();toast('저장 완료');};}
-function editHolding(id,side){let collection=side==='asset'?S.assets:S.debts,old=collection.find(a=>a.id===id),x=old||{name:'',kind:side==='asset'?'현금·예금':'대출',value:'',cost:'',balance:'',rate:'',due:'',payment:'',scope:scope==='사업'?'사업':'개인',date:today};let valueKey=side==='asset'?'value':'balance',title=side==='asset'?'자산':'부채';let latest=(S.checkpoints[id]||[]).at(-1),initial=old?latest?.amount??x[valueKey]:'';let fields=field(title+' 이름','name',x.name,'text','required')+selectField('종류','kind',side==='asset'?['현금·예금','투자','부동산','자동차','기타']:['대출','카드','기타'],x.kind)+field('기준 잔액 (원)',valueKey,initial,'number','required min="0" step="1"')+field('기준일','date',latest?.date||x.date||today,'date','required max="'+today+'"')+selectField('구분','scope',['개인','사업'],x.scope)+(side==='asset'?`<div id="investmentFields">${field('투자 매입금액 (원)','cost',x.cost,'number','min="0" step="1"')}</div>`:`<div id="rateField">${field('연 금리 (%)','rate',x.rate,'number','min="0" max="100" step=".01"')}</div>${field('다음 결제·상환일','due',x.due,'date')}${field('다음 결제·상환액 (원)','payment',x.payment,'number','min="0" step="1"')}`)+(old?`<div class="mini">현재 잔액 ${won(x[valueKey])} · 새 기준 잔액은 해당 날짜까지의 거래를 포함합니다.</div>`:'')+`<div id="holdingError" class="mini" role="alert"></div>`;let linked=old&&S.tx.some(t=>t.fromId===id||t.toId===id);editor(title+(old?' 수정':' 추가'),fields,()=>{},old?()=>{for(let t of S.tx){if(t.fromId===id||t.toId===id){delete t.fromId;delete t.toId;t.review=true}}if(side==='asset')S.assets=S.assets.filter(t=>t.id!==id);else S.debts=S.debts.filter(t=>t.id!==id);delete S.checkpoints[id]}:null);let form=$('editForm');function fieldsByKind(){if($('investmentFields'))$('investmentFields').hidden=form.elements.kind.value!=='투자';if($('rateField'))$('rateField').hidden=form.elements.kind.value!=='대출';}form.elements.kind.onchange=fieldsByKind;fieldsByKind();if(linked){form.elements.kind.disabled=true;form.elements.scope.disabled=true;form.querySelector('#deleteBtn').onclick=()=>{let btn=form.querySelector('#deleteBtn');if(!btn.dataset.armed){btn.dataset.armed='1';btn.textContent='한 번 더 누르면 삭제';setTimeout(()=>{if(btn){delete btn.dataset.armed;btn.textContent='삭제'}},3000);return;}for(let t of S.tx){if(t.fromId===id||t.toId===id){delete t.fromId;delete t.toId;t.review=true}}if(side==='asset')S.assets=S.assets.filter(t=>t.id!==id);else S.debts=S.debts.filter(t=>t.id!==id);delete S.checkpoints[id];save();closeModal();render();toast('삭제 완료')};}form.onsubmit=e=>{e.preventDefault();let f=formData(),v=Number(f[valueKey]),d=f.date;let fail=m=>$('holdingError').textContent=m;if(!validDate(d)||d>today||!Number.isSafeInteger(v)||v<0)return fail('기준일 또는 잔액을 확인하세요.');if(latest&&d<latest.date)return fail('최근 기준일보다 이전 날짜는 등록할 수 없습니다.');let o={...x,...f,id:id||uid(),[valueKey]:v,kind:f.kind||x.kind,scope:f.scope||x.scope};if(side==='asset')o.cost=o.kind==='투자'?(f.cost===''?null:Number(f.cost)):null;else{o.rate=o.kind==='대출'&&f.rate!==''?Number(f.rate):null;o.payment=f.payment===''?null:Number(f.payment)}if(old)collection[collection.indexOf(old)]=o;else collection.push(o);if(!latest||latest.date!==d||latest.amount!==v)checkpoint(o,v,d);save();closeModal();render();toast('저장 완료');};}
+function editHolding(id,side){let collection=side==='asset'?S.assets:S.debts,old=collection.find(a=>a.id===id),x=old||{name:'',kind:side==='asset'?'현금·예금':'대출',value:'',cost:'',balance:'',rate:'',due:'',payment:'',scope:scope==='사업'?'사업':'개인',date:today};let valueKey=side==='asset'?'value':'balance',title=side==='asset'?'자산':'부채';let latest=(S.checkpoints[id]||[]).at(-1),initial=old?latest?.amount??x[valueKey]:'';let fields=field(title+' 이름','name',x.name,'text','required')+selectField('종류','kind',side==='asset'?['현금·예금','투자','부동산','자동차','기타']:['대출','카드','기타'],x.kind)+field('기준 잔액 (원)',valueKey,initial,'number','required min="0" step="1"')+field('기준일','date',latest?.date||x.date||today,'date','required max="'+today+'"')+selectField('구분','scope',['개인','사업'],x.scope)+(side==='asset'?`<div id="investmentFields">${investFieldsHTML(x)}</div>`:`<div id="rateField">${field('연 금리 (%)','rate',x.rate,'number','min="0" max="100" step=".01"')}</div>${field('다음 결제·상환일','due',x.due,'date')}${field('다음 결제·상환액 (원)','payment',x.payment,'number','min="0" step="1"')}`)+(old?`<div class="mini">현재 잔액 ${won(x[valueKey])} · 새 기준 잔액은 해당 날짜까지의 거래를 포함합니다.</div>`:'')+`<div id="holdingError" class="mini" role="alert"></div>`;let linked=old&&S.tx.some(t=>t.fromId===id||t.toId===id);editor(title+(old?' 수정':' 추가'),fields,()=>{},old?()=>{for(let t of S.tx){if(t.fromId===id||t.toId===id){delete t.fromId;delete t.toId;t.review=true}}if(side==='asset')S.assets=S.assets.filter(t=>t.id!==id);else S.debts=S.debts.filter(t=>t.id!==id);delete S.checkpoints[id]}:null);let form=$('editForm');function fieldsByKind(){if($('investmentFields'))$('investmentFields').hidden=form.elements.kind.value!=='투자';if($('rateField'))$('rateField').hidden=form.elements.kind.value!=='대출';}form.elements.kind.onchange=fieldsByKind;fieldsByKind();if(linked){form.elements.kind.disabled=true;form.elements.scope.disabled=true;form.querySelector('#deleteBtn').onclick=()=>{let btn=form.querySelector('#deleteBtn');if(!btn.dataset.armed){btn.dataset.armed='1';btn.textContent='한 번 더 누르면 삭제';setTimeout(()=>{if(btn){delete btn.dataset.armed;btn.textContent='삭제'}},3000);return;}for(let t of S.tx){if(t.fromId===id||t.toId===id){delete t.fromId;delete t.toId;t.review=true}}if(side==='asset')S.assets=S.assets.filter(t=>t.id!==id);else S.debts=S.debts.filter(t=>t.id!==id);delete S.checkpoints[id];save();closeModal();render();toast('삭제 완료')};}form.onsubmit=e=>{e.preventDefault();let f=formData(),v=Number(f[valueKey]),d=f.date;let fail=m=>$('holdingError').textContent=m;if(!validDate(d)||d>today||!Number.isSafeInteger(v)||v<0)return fail('기준일 또는 잔액을 확인하세요.');if(latest&&d<latest.date)return fail('최근 기준일보다 이전 날짜는 등록할 수 없습니다.');let o={...x,...f,id:id||uid(),[valueKey]:v,kind:f.kind||x.kind,scope:f.scope||x.scope};if(side==='asset'){o.cost=o.kind==='투자'?(f.cost===''?null:Number(f.cost)):null;o.stocks=o.kind==='투자'?readStockRows(form):[];o.cash=o.kind==='투자'&&f.cash!==''?Number(f.cash):null;for(const k of Object.keys(o))if(/^s(code|qty|avg)\d+$/.test(k))delete o[k];}else{o.rate=o.kind==='대출'&&f.rate!==''?Number(f.rate):null;o.payment=f.payment===''?null:Number(f.payment)}if(old)collection[collection.indexOf(old)]=o;else collection.push(o);if(!latest||latest.date!==d||latest.amount!==v)checkpoint(o,v,d);save();closeModal();render();toast('저장 완료');};}
 function editAsset(id){editHolding(id,'asset')}function editDebt(id){editHolding(id,'debt')}
 function monthShift(base,n){let d=new Date(base+'-01T12:00:00');d.setMonth(d.getMonth()+n);return date(d).slice(0,7)}
 function netAt(d){let rows=accountList().filter(a=>scope==='전체'||a.x.scope===scope),known=rows.map(a=>({a,v:accountValue(a,d)})).filter(x=>x.v!==null);return {net:known.reduce((s,x)=>s+(x.a.side==='asset'?x.v:-x.v),0),known:known.length,total:rows.length}}
@@ -1136,7 +1164,7 @@ function assetHome(){
   const cash=sum(a.filter(x=>x.kind==='현금·예금'),'value'),invest=sum(a.filter(x=>x.kind==='투자'),'value'),rest=Math.max(0,t.a-cash-invest);
   return `<section class="card asset17"><div class="head"><h2>자산 구성</h2><button onclick="go('assets')">전체 보기</button></div>
     <div class="assetbar"><i style="width:${cash/total*100}%"></i><i style="width:${invest/total*100}%"></i><i style="width:${rest/total*100}%"></i></div>
-    ${kinds.map(x=>`<div class="row"><div class="grow"><b>${esc(x.k)}</b></div><b class="right">${won(x.v)}</b></div>`).join('')||'<div class="empty">등록된 자산 없음</div>'}
+    ${kinds.map(x=>`<div class="row"><div class="grow"><b>${esc(x.k)}</b>${quoteNote(x.k)}</div><b class="right">${won(x.v)}</b></div>`).join('')||'<div class="empty">등록된 자산 없음</div>'}
     <div class="row"><div class="grow"><b>부채</b></div><b class="right">${won(t.d)}</b></div>
   </section>`;
 }
@@ -1551,7 +1579,7 @@ function aiLocal(q){
   }
   if(/자산|투자|수익률|순자산/.test(q)){
     let a=scoped(S.assets).filter(x=>x.kind==='투자'&&x.cost!=null);
-    return '등록 기준 순자산 '+aiW(t.a-t.d)+', 총자산 '+aiW(t.a)+', 총부채 '+aiW(t.d)+'입니다.\n투자 평가금액 '+aiW(sum(a,'value'))+', 평가손익 '+aiW(sum(a,'value')-sum(a,'cost'))+'. 실시간 시세와 배당·세금은 반영하지 않았습니다.';
+    return '등록 기준 순자산 '+aiW(t.a-t.d)+', 총자산 '+aiW(t.a)+', 총부채 '+aiW(t.d)+'입니다.\n투자 평가금액 '+aiW(sum(a,'value'))+', 평가손익 '+aiW(sum(a,'value')-sum(a,'cost'))+'. 종목 시세는 약 20분 지연 값이고 배당·세금은 반영하지 않았습니다.';
   }
   if(/쓸 수|가용|남았|현금/.test(q)){
     return '바로 쓸 수 있는 현금 '+aiW(c.cash)+', 묶인 돈 '+aiW(c.locked)+'입니다.'+(c.info&&c.info.next?'\n월급날까지 쓸 수 있는 돈 '+aiW(c.available)+' (월급날 '+c.info.next+')':'')+'\n월급날을 설정하면 기간별 가용자금이 계산됩니다.';
@@ -1626,6 +1654,251 @@ async function aiSaveKey(){
   if(page==='agent')aiPaint();
   else render();
 }
+
+/* ─────────────────────────────────────────────────────────────
+   V0.20 — 보유 종목 시세 연동 · 구독 금액 정정 · 시안 모드 보호
+   1. 시세: 야후 파이낸스 chart API를 CORS 프록시(allorigins)로 조회한다.
+      한국 주식·ETF는 지연 시세(약 20분)이며, 실패하면 마지막 값을 유지한다.
+   2. 종목이 연결된 투자 자산은 잔액을 '예수금 + Σ(수량 × 현재가)'로 계산한다.
+   3. localhost/preview=1 로 열면 클라우드에 쓰지 않는다(실데이터 보호).
+   4. Google AI Pro 구독료 29,000원 → 7,300원 1회 정정(이 기기 장부 기준).
+   ───────────────────────────────────────────────────────────── */
+const QUOTE_KEY='neullim_quotes_v1',QUOTE_TTL=90000,QUOTE_TIMEOUT=15000,QUOTE_PROXY='https://api.allorigins.win/get?url=';
+let Q={},qBusy=false,qLast=0,qError='';
+try{const _raw=localStorage.getItem(QUOTE_KEY);Q=(_raw&&JSON.parse(_raw))||{}}catch{Q={}}
+function qSave(){try{localStorage.setItem(QUOTE_KEY,JSON.stringify(Q))}catch{}}
+function qSymOne(code){const c=String(code||'').trim().toUpperCase();if(!c)return '';if(/^\d{6}$/.test(c))return c+'.KS';return /^[A-Z0-9.\-]{1,12}$/.test(c)?c:''}
+function qAlt(sym){return /\.KS$/.test(sym)?sym.replace(/\.KS$/,'.KQ'):''}
+function qGet(code){const sym=qSymOne(code);return sym&&Q[sym]?Q[sym]:null}
+function qPrice(code){const e=qGet(code);return e&&e.price>0?e.price:null}
+function qClock(ts){const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function stockList(a){return a&&Array.isArray(a.stocks)?a.stocks.filter(s=>s&&qSymOne(s.code)&&Number(s.qty)>0):[]}
+function stockAssets(){return (S.assets||[]).filter(a=>stockList(a).length)}
+function allStockCodes(){const out=[];for(const a of stockAssets())for(const s of stockList(a)){const sym=qSymOne(s.code);if(sym&&!out.includes(sym))out.push(sym)}return out}
+function stockValue(a){
+  const list=stockList(a);if(!list.length)return null;
+  let v=Number(a.cash)||0,known=0;
+  for(const s of list){const p=qPrice(s.code);if(p==null)continue;v+=p*Number(s.qty);known++}
+  return known?Math.round(v):null;
+}
+function stockCost(a){const list=stockList(a);if(!list.length)return null;let c=0;for(const s of list){const avg=Number(s.avg);if(!(avg>0))return null;c+=avg*Number(s.qty)}return Math.round(c)}
+function stockDeltaAll(){
+  let d=0,ok=false;
+  for(const a of stockAssets())for(const s of stockList(a)){const e=qGet(s.code);if(!e||!e.prev)continue;d+=(e.price-e.prev)*Number(s.qty);ok=true}
+  return ok?Math.round(d):null;
+}
+function quoteNote(kind){
+  if(kind!=='투자'||!stockAssets().filter(a=>scope==='전체'||a.scope===scope).length)return '';
+  const d=stockDeltaAll();
+  if(d==null)return '';
+  return `<div class="muted" style="font-size:12px;margin-top:2px">시세 반영 · 전일 ${d>0?'+':''}${won(d)}</div>`;
+}
+function stockNote(a){const list=stockList(a);return list.length?' · '+list.map(s=>esc(s.code)+' '+Number(s.qty)+'주').join(' · '):''}
+let stockSeq=0;
+function stockRowHTML(s){
+  const v=x=>x==null||x===''?'':esc(x);
+  return `<div class="srow"><div class="srow-grid">`+
+    `<input data-k="code" aria-label="종목 코드" placeholder="코드" value="${v(s.code)}" oninput="syncStockValue()">`+
+    `<input data-k="qty" aria-label="보유 수량" type="number" min="0" step="any" placeholder="수량" value="${v(s.qty)}" oninput="syncStockValue()">`+
+    `<input data-k="avg" aria-label="평균 매입단가" type="number" min="0" step="1" placeholder="매입단가" value="${v(s.avg)}" oninput="syncStockValue()">`+
+    `<button type="button" class="plain" aria-label="종목 삭제" onclick="this.closest('.srow').remove();syncStockValue()">✕</button></div>`+
+    `<input class="srow-name" data-k="name" aria-label="종목 이름" placeholder="종목 이름 (선택 · 비우면 자동)" value="${v(s.name)}"></div>`;
+}
+function investFieldsHTML(x){
+  const list=Array.isArray(x.stocks)?x.stocks.filter(s=>s&&s.code):[];
+  return field('투자 매입금액 (원)','cost',x.cost==null?'':x.cost,'number','min="0" step="1"')+
+    `<div class="stock-edit"><div class="stock-edit-head"><span>보유 종목</span><span class="muted">코드 6자리 또는 심볼</span></div>`+
+    `<div id="stockRows">${(list.length?list:[{code:'',qty:'',avg:'',name:''}]).map(stockRowHTML).join('')}</div>`+
+    `<button type="button" class="plain small" onclick="addStockRow()">+ 종목 추가</button></div>`+
+    field('예수금 (원)','cash',x.cash==null?'':x.cash,'number','min="0" step="1"')+
+    '<div class="mini">종목과 수량을 넣으면 잔액은 현재가로 자동 계산됩니다. 평균 매입단가를 넣으면 평가손익까지 보여줍니다.</div>';
+}
+function addStockRow(){
+  const box=$('stockRows');if(!box)return;
+  box.insertAdjacentHTML('beforeend',stockRowHTML({code:'',qty:'',avg:''}));
+  const input=box.lastElementChild&&box.lastElementChild.querySelector('input');
+  if(input)input.focus();
+  stockSeq++;
+}
+function readStockRows(form){
+  const out=[];if(!form)return out;
+  for(const row of form.querySelectorAll('.srow')){
+    const code=(row.querySelector('[data-k="code"]')?.value||'').trim();
+    const qty=Number(row.querySelector('[data-k="qty"]')?.value);
+    const raw=row.querySelector('[data-k="avg"]')?.value??'';
+    if(!qSymOne(code)||!(qty>0))continue;
+    const nm=(row.querySelector('[data-k="name"]')?.value||'').trim().slice(0,40);
+    out.push({code:code.toUpperCase(),qty,avg:raw===''?null:Math.max(0,Math.round(Number(raw)||0)),name:nm});
+  }
+  return out;
+}
+function syncStockValue(){
+  const f=$('editForm');if(!f||!f.elements||!f.elements.value)return;
+  const rows=readStockRows(f);if(!rows.length)return;
+  let v=Number(f.elements.cash&&f.elements.cash.value)||0,c=0,costOk=true;
+  for(const r of rows){
+    const p=qPrice(r.code)??(r.avg>0?r.avg:null);
+    if(p!=null)v+=p*r.qty;
+    if(r.avg>0)c+=r.avg*r.qty;else costOk=false;
+  }
+  if(v>0&&String(f.elements.value.value)!==String(Math.round(v)))f.elements.value.value=Math.round(v);
+  else if(!(v>0)&&!f.elements.value.value)f.elements.value.value=0;
+  if(costOk&&c>0&&f.elements.cost)f.elements.cost.value=Math.round(c);
+}
+const QUOTE_ROUTES=[
+  {name:'jina',url:t=>'https://r.jina.ai/'+t,parse:async r=>{const txt=await r.text();const i=txt.indexOf('{'),j=txt.lastIndexOf('}');if(i<0||j<i)throw new Error('형식 오류');return JSON.parse(txt.slice(i,j+1))}},
+  {name:'allorigins',url:t=>QUOTE_PROXY+encodeURIComponent(t),parse:async r=>{const box=await r.json();return JSON.parse(box.contents)}},
+  {name:'direct',url:t=>t,parse:r=>r.json()}
+];
+/* 검증용: localhost 에서만 ?qb=/quotes 같은 로컬 시세 엔드포인트를 쓸 수 있다. */
+const QUOTE_BASE=(()=>{try{return LOCAL_ONLY?new URLSearchParams(location.search).get('qb')||'':''}catch{return ''}})();
+async function qFetchOne(sym){
+  if(QUOTE_BASE){
+    const res=await fetch(QUOTE_BASE+(QUOTE_BASE.includes('?')?'&':'?')+'code='+encodeURIComponent(sym),{cache:'no-store'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const d=await res.json();
+    if(!(Number(d.price)>0))throw new Error('시세 없음');
+    return {sym,price:Number(d.price),prev:Number(d.prev)||null,name:String(d.name||'').slice(0,48),at:Number(d.at)||Date.now(),ts:Date.now(),src:'local'};
+  }
+  const target='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(sym)+'?interval=1d&range=1d';
+  let lastErr=null;
+  for(const route of QUOTE_ROUTES){
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),QUOTE_TIMEOUT);
+    try{
+      const res=await fetch(route.url(target),{signal:ctl.signal,cache:'no-store'});
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      const json=await route.parse(res);
+      const meta=json&&json.chart&&json.chart.result&&json.chart.result[0]&&json.chart.result[0].meta;
+      const price=Number(meta&&meta.regularMarketPrice);
+      if(!(price>0))throw new Error('시세 없음');
+      const prev=Number(meta.chartPreviousClose||meta.previousClose)||null;
+      return {sym,price,prev,name:String(meta.shortName||meta.longName||'').slice(0,48),at:Number(meta.regularMarketTime)?Number(meta.regularMarketTime)*1000:Date.now(),ts:Date.now(),src:route.name};
+    }catch(e){lastErr=e}finally{clearTimeout(timer)}
+  }
+  throw lastErr||new Error('시세 없음');
+}
+async function refreshQuotes(manual){
+  const codes=allStockCodes();
+  if(!codes.length){if(manual)toast('연결된 종목이 없습니다');return}
+  if(qBusy){if(manual)toast('시세를 불러오는 중입니다');return}
+  const stale=codes.filter(sym=>!Q[sym]||Date.now()-Q[sym].ts>QUOTE_TTL);
+  const targets=manual?codes:stale;
+  if(!targets.length)return;
+  qBusy=true;qError='';
+  const results=await Promise.allSettled(targets.map(sym=>qFetchOne(sym).catch(err=>{
+    const alt=qAlt(sym);
+    if(!alt)throw err;
+    return qFetchOne(alt).then(r=>({...r,sym}));
+  }).then(r=>({...r,sym}))));
+  let ok=0,fail=0;
+  results.forEach((r,i)=>{if(r.status==='fulfilled'){Q[targets[i]]=r.value;ok++}else fail++});
+  qBusy=false;qLast=Date.now();qError=ok?'':(fail?'시세를 불러오지 못했습니다 · 마지막 값을 표시합니다':'');qSave();
+  if(page==='assets'||page==='home')render();
+  if(manual)toast(ok?'현재가 '+ok+'건 갱신':(qError||'시세를 불러오지 못했습니다'));
+}
+/* 종목이 연결된 투자 자산은 시세로 평가한다. */
+const _recalcBook=recalcBook;
+recalcBook=function(){
+  _recalcBook();
+  for(const a of (S.assets||[])){
+    const v=stockValue(a);
+    if(v==null)continue;
+    a.value=v;
+    const cps=S.checkpoints[a.id]||(S.checkpoints[a.id]=[]);
+    const last=cps[cps.length-1];
+    if(last&&last.date===today){if(last.amount!==v)last.amount=v}
+    else{cps.push({date:today,amount:v,covered:S.tx.filter(t=>t.date===today).map(t=>t.id)});a.date=today}
+  }
+};
+function quoteCard(){
+  const rows=[];
+  const inScope=stockAssets().filter(a=>scope==='전체'||a.scope===scope);
+  for(const a of inScope)for(const s of stockList(a))rows.push({a,s});
+  const btn='<button onclick="refreshQuotes(true)">시세 갱신</button>';
+  if(!rows.length)return `<section class="card q20"><div class="head"><h2>보유 종목</h2>${btn}</div>`+
+    '<div class="empty">종목 코드와 수량을 넣으면 현재가로 평가금액이 갱신됩니다.</div>'+
+    '<div class="actions" style="justify-content:flex-start"><button class="plain small" onclick="addStockAsset()">+ 종목 연결</button></div></section>';
+  let value=0,cost=0,costOk=true,prevDelta=0,prevOk=false,cashTotal=0;
+  for(const a of inScope)cashTotal+=Number(a.cash)||0;
+  const lines=rows.map(({a,s})=>{
+    const e=qGet(s.code),qty=Number(s.qty),price=e?e.price:null,amt=price==null?null:price*qty;
+    if(amt!=null)value+=amt;
+    if(Number(s.avg)>0)cost+=Number(s.avg)*qty;else costOk=false;
+    if(e&&e.prev){prevDelta+=(e.price-e.prev)*qty;prevOk=true}
+    const chg=e&&e.prev?((e.price-e.prev)/e.prev*100):null;
+    const cls=chg==null?'':chg>0?'return-positive':chg<0?'return-negative':'';
+    const chgText=chg==null?'':(chg>0?'+':'')+chg.toFixed(2)+'%';
+    const title=(s.name&&String(s.name).trim())||(e&&e.name)||s.code;
+    return `<div class="row q-row"><div class="grow"><b>${esc(title)}</b>`+
+      `<div class="muted">${esc(s.code)} · ${qty}주 · ${price==null?'시세 확인 전':won(price)}</div>`+
+      `${rows.length>2?`<div class="muted">${esc(a.name)}</div>`:''}</div>`+
+      `<div class="right"><b>${amt==null?'—':won(amt)}</b><span class="q-chg ${cls}">${chgText||'&nbsp;'}</span></div></div>`;
+  }).join('');
+  const profit=costOk&&cost>0?value-cost:null;
+  const cashMetric=cashTotal>0?`<div class="metric"><div class="muted">예수금</div><div class="number">${won(cashTotal)}</div></div>`:'';
+  const metrics=costOk&&cost>0
+    ? `<div class="q-metrics"><div class="metric"><div class="muted">매입금액</div><div class="number ${profit>0?'return-positive':profit<0?'return-negative':''}">${won(cost)}</div></div>`+
+      `<div class="metric"><div class="muted">평가손익</div><div class="number ${profit>0?'return-positive':profit<0?'return-negative':''}">${profit>0?'+':''}${won(profit)}</div></div>`+
+      `<div class="metric"><div class="muted">수익률</div><div class="number ${profit>0?'return-positive':profit<0?'return-negative':''}">${(profit/cost*100).toFixed(1)}%</div></div>${cashMetric}</div>`
+    : `<div class="q-metrics"><div class="metric"><div class="muted">전일 대비</div><div class="number ${prevDelta>0?'return-positive':prevDelta<0?'return-negative':''}">${prevOk?(prevDelta>0?'+':'')+won(prevDelta):'—'}</div></div>${cashMetric}</div>`;
+  const stamp=Object.values(Q).map(e=>e&&e.ts).filter(Boolean).sort((x,y)=>y-x)[0];
+  const foot=qBusy?'시세 불러오는 중…':qError||(stamp?'지연 시세 · '+qClock(stamp)+' 기준 · 야후 파이낸스':'시세 확인 전');
+  const notes='약 20분 지연된 참고용 시세입니다. 실제 잔고는 증권사 앱에서 확인하세요.';
+  return `<section class="card q20"><div class="head"><h2>보유 종목</h2>${btn}</div>`+
+    `<div class="q-top"><div><div class="muted">평가금액</div><div class="number">${won(value)}</div></div>${metrics}</div>`+
+    lines+
+    `<div class="q-foot muted">${esc(foot)}</div>`+
+    `<div class="mini">${esc(notes)}</div>`+
+    '</section>';
+}
+function addStockAsset(){
+  editAsset();
+  const f=$('editForm');if(!f)return;
+  f.elements.kind.value='투자';
+  f.elements.kind.dispatchEvent(new Event('change'));
+  const row=f.querySelector('.srow input');
+  if(row)row.focus();
+}
+const _assetsPage=assets;
+assets=function(){
+  const html=_assetsPage();
+  if(assetView!=='all')return html;
+  const at=html.indexOf('<div class="grid">');
+  return at<0?html:html.slice(0,at)+quoteCard()+html.slice(at);
+};
+const _go=go;
+go=function(p,push=true){
+  _go(p,push);
+  if(p==='assets'||p==='home'){if(allStockCodes().length&&Date.now()-qLast>QUOTE_TTL)refreshQuotes(false)}
+};
+/* 구독 금액 정정: Google AI Pro 29,000 → 7,300 (1회, 이 기기 장부 기준) */
+const SUBFIX_FLAG='mig_googleaipro_7300',SUBFIX_FROM=29000,SUBFIX_TO=7300;
+function applySubFix(){
+  S.settings=(S.settings&&typeof S.settings==='object'&&!Array.isArray(S.settings))?S.settings:{};
+  if(S.settings[SUBFIX_FLAG])return 0;
+  let n=0;
+  for(const t of S.tx){
+    if(!t||t.type!=='지출'||t.category!=='구독')continue;
+    if(Number(t.amount)!==SUBFIX_FROM)continue;
+    if(!/google/i.test(String(t.name||''))||!/ai\s*pro/i.test(String(t.name||'')))continue;
+    t.amount=SUBFIX_TO;n++;
+  }
+  S.settings[SUBFIX_FLAG]=today;
+  if(n)save();
+  return n;
+}
+/* 시안 모드: 클라우드 쓰기 금지 (실데이터 덮어쓰기 방지) */
+if(LOCAL_ONLY){
+  cloudPush=async()=>{};
+  cloudSchedule=()=>{};
+  cloudBoot=async()=>{refreshCloudStatus()};
+  cloudStatusText=()=>'<span class="cloud-dot bad"></span>시안 모드 · 클라우드 동기화 꺼짐';
+}
+const _subFixed=applySubFix();
+setTimeout(()=>{if(allStockCodes().length)refreshQuotes(false)},900);
+setInterval(()=>{if(document.visibilityState!=='visible')return;if(allStockCodes().length)refreshQuotes(false)},QUOTE_TTL);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&allStockCodes().length&&Date.now()-qLast>QUOTE_TTL)refreshQuotes(false)});
+window.neullimQuotes={get:()=>({Q,qBusy,qLast,qError}),refresh:refreshQuotes};
 render();
 cloudBoot();
 
